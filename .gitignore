@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+models/
+weights/
+output/
+*.wav
+*.mp3
+*.flac
+*.gguf
+*.safetensors
+*.bin
+*.pt
+.env
+.env.*
+.pytest_cache/
+.ruff_cache/

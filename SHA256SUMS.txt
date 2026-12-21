@@ -1,0 +1,2 @@
+2d7489530038b93168df42e2db3b6be883bc3c23309b416c5b1fd4a7a4ab7251  model.safetensors
+836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258  speech_tokenizer/model.safetensors

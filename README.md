@@ -1,0 +1,202 @@
+<a href="https://koelony.com">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/koelony-lockup-inverse.svg">
+    <img src="assets/koelony-lockup.svg" alt="Koelony" height="56">
+  </picture>
+</a>
+
+# Koelony Sulphurea (Hong Kong Cantonese TTS)
+
+[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Models-blue)](https://huggingface.co/koelony)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-green.svg)](https://opensource.org/licenses/Apache-2.0)
+[![Buy Me a Lemon Tea](https://img.shields.io/badge/%F0%9F%8D%8B%20Buy%20Me%20a%20Lemon%20Tea-ffdd00)](https://buymeacoffee.com/joe2643)
+
+**Sulphurea** is a Hong Kong colloquial Cantonese text-to-speech model family fine-tuned from
+[`Qwen/Qwen3-TTS-12Hz-1.7B-Base`](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base). It speaks natural Hong Kong
+Cantonese with English code-switching, authentic sentence-final particles (`係`, `喺`, `嘅`, `咗`, `㗎`, `咩`, `喎`, `啦`),
+and 24 kHz zero-shot voice cloning from a short reference clip.
+
+- **Sulphurea Preview (`koel-tts-sulphurea-preview`)**: our initial free public preview release (1.7B, 24 kHz). Built
+  for colloquial Hong Kong Cantonese, Cantonese-English code-switching, and zero-shot voice cloning.
+- **Zero-shot voice cloning (ICL & x-vector)**: clone any speaker from a 5 to 15 second reference clip (in-context
+  learning with `ref_audio` + `ref_text` for highest similarity, or `x_vector_only_mode=True` with audio only).
+- **Optional inline Jyutping override**: supports `<|phon_start|>...<|t1|>..<|t6|><|phon_end|>` pronunciation tags to
+  steer polyphones or rare readings when needed.
+
+Part of [Koelony](https://koelony.com), open-source models for Hong Kong Cantonese. Code:
+[github.com/koelony](https://github.com/koelony). Weights:
+[huggingface.co/koelony](https://huggingface.co/koelony).
+
+## Available weights
+
+| Hugging Face repo | Format | Size | Runtime / target |
+|---|---|---:|---|
+| [`koelony/koel-tts-sulphurea-preview`](https://huggingface.co/koelony/koel-tts-sulphurea-preview) | BF16 (`safetensors`, 24 kHz, incl. 12 Hz speech tokenizer) | 4.54 GB (`3.86 GB` + `682 MB`) | `qwen-tts`, `transformers` (CUDA / ROCm) |
+
+SHA-256 checksums for weight integrity verification are included in [`SHA256SUMS.txt`](SHA256SUMS.txt).
+
+## Benchmark
+
+All models are evaluated at their native sample rate using a zero-shot reference voice. Speech intelligibility (CER) is
+measured with [`koelony/Qwen3-ASR-1.7B-Cantonese-HK`](https://huggingface.co/koelony/Qwen3-ASR-1.7B-Cantonese-HK)
+(Cantonese forced, OpenCC `t2s` normalised).
+
+### Hong Kong Cantonese colloquial & code-switching
+
+| Test set | Stock `Qwen3-TTS-1.7B-Base` | `CosyVoice2-Yue` | `VoxCPM2-ZS` (2B) | **Sulphurea Preview (1.7B)** |
+|---|---:|---:|---:|---:|
+| `tts-test-v1` (35 colloquial / particle / code-switch / number / name prompts, CER ↓) | 3.28% (3-ref mean) | 12.13% | 6.90% | **1.79%** (median **0.00%**) |
+| `mce-test-100` (100 Cantonese-English code-switching prompts, CER ↓) | n/a | n/a | 7.22% | **1.75%** |
+| Speaker cosine similarity (`tts-test-v1`, ↑) | n/a | 0.9747 | 0.9671 | **0.9909** |
+| Natural end-of-speech completion (`tts-test-v1`, ↑) | 100.0% | 100.0% | 100.0% | **100.0%** |
+
+### Cantonese 6-tone & polyphone stress suite
+
+Evaluated on 292 Cantonese polyphone clusters (1,256 utterances, 4 samples per prompt across two voices) with an
+acoustic Cantonese tone judge (`w2v-BERT 2.0`):
+
+| Metric | `VoxCPM2-ZS` (2B) | **Sulphurea Preview (plain)** | **Sulphurea Preview (with inline tags)** |
+|---|---:|---:|---:|
+| Polyphone 6-tone accuracy (`w2v-BERT`, ↑) | 71.49% | **78.68%** | **+9.16 pp** lift on hard polyphones |
+| Intelligibility CER on polyphone suite (↓) | 11.60% | **1.85%** | **1.93%** |
+| Monosyllabic tone error (`G-w2v`, ↓) | 22.42% | **4.74%** | **4.72%** |
+
+## Quick start (Python `qwen-tts`)
+
+Install the official `qwen-tts` package and audio I/O dependency (Python 3.10+, PyTorch with CUDA or ROCm):
+
+```sh
+pip install qwen-tts soundfile
+```
+
+### 1. Voice cloning with reference audio + transcript (ICL mode, recommended)
+
+Provide a clean 5 to 15 second reference clip (`ref.wav`) and its exact transcript (`ref_text`). Always pass
+`language="auto"` and `non_streaming_mode=True`:
+
+```python
+import soundfile as sf
+import torch
+from qwen_tts import Qwen3TTSModel
+
+tts = Qwen3TTSModel.from_pretrained(
+    "koelony/koel-tts-sulphurea-preview",
+    dtype=torch.bfloat16,
+    device_map="cuda:0",
+)
+
+prompt = tts.create_voice_clone_prompt(
+    ref_audio="ref.wav",
+    ref_text="今日天氣咁好，不如我哋陣間出去飲杯咖啡。",
+    x_vector_only_mode=False,
+)
+
+wavs, sr = tts.generate_voice_clone(
+    text="呢間茶餐廳個沙爹牛肉麵真係幾好食，不過凍檸茶就甜咗少少。",
+    language="auto",
+    voice_clone_prompt=prompt,
+    non_streaming_mode=True,
+    temperature=0.9,
+    top_k=50,
+    top_p=1.0,
+    repetition_penalty=1.05,
+    subtalker_dosample=True,
+    subtalker_temperature=0.38,
+    subtalker_top_p=0.8,
+    subtalker_top_k=15,
+)
+
+sf.write("out.wav", wavs[0], sr)  # 24 kHz WAV
+```
+
+### 2. Voice cloning with reference audio only (`x_vector_only_mode=True`)
+
+If you do not have a transcript for the reference clip (or are cloning a non-Cantonese speaker into Cantonese), set
+`x_vector_only_mode=True`:
+
+```python
+prompt = tts.create_voice_clone_prompt(
+    ref_audio="ref.wav",
+    ref_text=None,
+    x_vector_only_mode=True,
+)
+```
+
+### 3. Optional inline Jyutping pronunciation tags
+
+For ambiguous polyphones or local terms, wrap Jyutping syllables and tone tags (`<|t1|>` to `<|t6|>`) inside
+`<|phon_start|>...<|phon_end|>`:
+
+```python
+text = "不如我哋去食碗<|phon_start|>saa<|t1|> de<|t1|><|phon_end|>牛肉麵啦！"
+wavs, sr = tts.generate_voice_clone(
+    text=text,
+    language="auto",
+    voice_clone_prompt=prompt,
+    non_streaming_mode=True,
+)
+sf.write("out_tagged.wav", wavs[0], sr)
+```
+
+## Quick start (CLI script & local download)
+
+Download weights locally and verify the SHA-256 checksums against `SHA256SUMS.txt`:
+
+```sh
+./scripts/download_from_hf.sh --dest ./models/koel-tts-sulphurea-preview
+```
+
+Synthesize directly from the command line (automatically splits long paragraphs at punctuation boundaries with smooth
+crossfades):
+
+```sh
+# ICL mode (reference audio + transcript)
+python examples/synthesize.py \
+  --model ./models/koel-tts-sulphurea-preview \
+  --ref-audio ref.wav \
+  --ref-text "今日天氣咁好，不如我哋陣間出去飲杯咖啡。" \
+  --text "今日放工去銅鑼灣食飯，順便行下街啦！" \
+  --out out.wav
+
+# Audio-only x-vector mode
+python examples/synthesize.py \
+  --model ./models/koel-tts-sulphurea-preview \
+  --ref-audio ref.wav \
+  --x-vector-only \
+  --text "呢個 Preview 版本支援香港廣東話同中英夾雜。" \
+  --out out_xvec.wav
+```
+
+## Versions
+
+| Version | Date | Hugging Face repo | Format | Notes |
+|---|---|---|---|---|
+| **Preview (`koel-tts-sulphurea-preview`)** | 2026-12 | [`koelony/koel-tts-sulphurea-preview`](https://huggingface.co/koelony/koel-tts-sulphurea-preview) | BF16 (`safetensors`, 24 kHz) | Initial public preview release for Hong Kong Cantonese TTS |
+
+## Limitations
+
+- Evaluated specifically on Hong Kong Cantonese and Cantonese-English code-switching. Mandarin-only, English-only, or
+  other languages may perform worse than the stock base model.
+- Best stability is on single sentences or short segments (up to ~55 CJK characters per chunk). For multi-sentence
+  paragraphs, split on punctuation first (`examples/synthesize.py` handles this automatically via `--max-chars 55`).
+- Rare polyphones and uncommon literary readings may still occasionally take the more common colloquial reading unless
+  guided with inline `<|phon_start|>...<|phon_end|>` Jyutping tags.
+- As a preview release, long-form prosody control and hard polyphone accuracy are actively being improved for upcoming
+  Sulphurea releases.
+
+## Support
+
+If these Cantonese models save you time or GPU budget, consider buying me a lemon tea (請飲杯檸檬茶) to help fund
+future open-source Cantonese speech training runs: **[buymeacoffee.com/joe2643](https://buymeacoffee.com/joe2643)** 🍋
+
+## Credits
+
+- Fine-tuning, evaluation, and model export: [@joe2643](https://github.com/joe2643)
+- Fine-tuning strategy and product direction: [@sennett-lau](https://github.com/sennett-lau)
+
+Base model: [`Qwen3-TTS-12Hz-1.7B-Base`](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base) by the Qwen team
+(Apache-2.0).
+
+## License
+
+Apache-2.0, same as the base model.
