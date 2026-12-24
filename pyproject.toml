@@ -9,6 +9,7 @@ dependencies = []
 
 [project.optional-dependencies]
 inference = ["qwen-tts>=0.1.1", "soundfile>=0.12.1", "numpy>=1.24.0"]
+dev = ["numpy>=1.24.0", "pytest>=8", "ruff>=0.6"]
 
 [tool.ruff]
 line-length = 130

@@ -17,7 +17,10 @@ import re
 import sys
 from pathlib import Path
 
-_CLAUSE_SPLIT_RE = re.compile(r"([。！？!?；;，,、\n]+)")
+# A comma or full stop inside a number, such as 1,000 or 3.5, does not end a clause.
+_CLAUSE_SPLIT_RE = re.compile(r"((?:[。！？!?；;，、\n]|,(?!\d)|\.(?=\s|$))+)")
+# The units a clause without punctuation can be cut between: masked tags, Latin words, characters.
+_UNIT_RE = re.compile(r"\ue000\d+\ue001|[A-Za-z0-9][A-Za-z0-9.,'’-]*\s*|.", re.DOTALL)
 _CJK_RE = re.compile(r"[\u3400-\u9fff]")
 _JYUTPING_SYL_RE = re.compile(r"^([a-z]+)([1-6])$")
 
@@ -39,6 +42,9 @@ def format_phon_tag(jyutping_phrase: str) -> str:
 def split_text_chunks(text: str, max_chars: int = 55) -> list[tuple[str, str]]:
     """Split long text on punctuation into chunks of <= max_chars visible characters.
 
+    Every line starts a new chunk. A clause that is too long on its own is cut between characters
+    or Latin words.
+
     Returns a list of (chunk_text, trailing_punct) pairs so callers can insert natural pauses
     between stitched chunks. Inline <|phon_start|>...<|phon_end|> spans are kept atomic.
     """
@@ -53,20 +59,9 @@ def split_text_chunks(text: str, max_chars: int = 55) -> list[tuple[str, str]]:
     def _mask(match: re.Match[str]) -> str:
         idx = len(placeholders)
         placeholders.append(match.group(0))
-        return f"\uE000{idx}\uE001"
+        return f"\ue000{idx}\ue001"
 
     masked = re.sub(r"<\|phon_start\|>.*?<\|phon_end\|>", _mask, cleaned)
-
-    parts = _CLAUSE_SPLIT_RE.split(masked)
-    clauses: list[tuple[str, str]] = []
-    i = 0
-    while i < len(parts):
-        seg = parts[i].strip()
-        punct = parts[i + 1].strip() if i + 1 < len(parts) else ""
-        i += 2
-        if not seg and not punct:
-            continue
-        clauses.append((seg + punct, punct[-1] if punct else ""))
 
     def _unmask(s: str) -> str:
         return re.sub(r"\uE000(\d+)\uE001", lambda m: placeholders[int(m.group(1))], s)
@@ -77,26 +72,38 @@ def split_text_chunks(text: str, max_chars: int = 55) -> list[tuple[str, str]]:
     chunks: list[tuple[str, str]] = []
     cur_text = ""
     cur_punct = ""
-    for clause, punct in clauses:
-        if not cur_text:
-            cur_text = clause
-            cur_punct = punct
+
+    def _flush() -> None:
+        nonlocal cur_text, cur_punct
+        if cur_text.strip():
+            chunks.append((_unmask(cur_text.strip()), cur_punct))
+        cur_text = cur_punct = ""
+
+    parts = _CLAUSE_SPLIT_RE.split(masked)
+    for i in range(0, len(parts), 2):
+        punct = parts[i + 1] if i + 1 < len(parts) else ""
+        if not parts[i] and not punct:
             continue
-        if _visible_len(cur_text) + _visible_len(clause) <= max_chars:
-            cur_text += clause
-            cur_punct = punct
+        clause = parts[i] + punct.replace("\n", "")
+        if _visible_len((cur_text + clause).strip()) > max_chars:
+            _flush()
+        if _visible_len(clause.strip()) > max_chars:
+            for unit in _UNIT_RE.findall(clause):
+                if _visible_len((cur_text + unit).strip()) > max_chars:
+                    _flush()
+                cur_text += unit
         else:
-            chunks.append((_unmask(cur_text), cur_punct))
-            cur_text = clause
-            cur_punct = punct
-    if cur_text:
-        chunks.append((_unmask(cur_text), cur_punct))
+            cur_text += clause
+        cur_punct = punct.strip()[-1:] or ("\n" if "\n" in punct else "")
+        if "\n" in punct:
+            _flush()
+    _flush()
     return chunks
 
 
 def pause_ms_for_punct(punct: str) -> int:
     """Return target silence duration in milliseconds after a chunk's trailing punctuation."""
-    if punct in ("。", "！", "？", "!", "?"):
+    if punct in ("。", "！", "？", "!", "?", ".", "\n"):
         return 200
     if punct in ("；", ";"):
         return 120
@@ -184,6 +191,11 @@ def main(argv: list[str] | None = None) -> int:
 
     if not args.x_vector_only and not (args.ref_text and args.ref_text.strip()):
         ap.error("--ref-text is required for ICL mode (or pass --x-vector-only)")
+
+    if not Path(args.ref_audio).is_file():
+        ap.error(f"--ref-audio file not found: {args.ref_audio}")
+    if args.text_file is not None and not args.text_file.is_file():
+        ap.error(f"--text-file file not found: {args.text_file}")
 
     raw_text = args.text if args.text is not None else args.text_file.read_text(encoding="utf-8")
     if args.max_chars > 0:

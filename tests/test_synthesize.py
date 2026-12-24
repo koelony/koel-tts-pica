@@ -35,15 +35,42 @@ def test_format_phon_tag_rejects_bad_tone() -> None:
 
 def test_split_text_chunks_respects_budget_and_atomic_tags() -> None:
     tag = synth.format_phon_tag("saa1 de1")
-    text = (
-        f"今日天氣咁好，不如我哋陣間去食碗{tag}牛肉麵啦！"
-        "食完之後再去銅鑼灣行下街，順便買杯凍檸茶飲返下，好唔好呀？"
-    )
+    text = f"今日天氣咁好，不如我哋陣間去食碗{tag}牛肉麵啦！食完之後再去銅鑼灣行下街，順便買杯凍檸茶飲返下，好唔好呀？"
     chunks = synth.split_text_chunks(text, max_chars=30)
     _check(len(chunks) >= 2, f"expected multiple chunks, got {chunks}")
     joined = "".join(c for c, _ in chunks)
     _check(joined == text, f"roundtrip mismatch: {joined!r} != {text!r}")
     _check(any(tag in c for c, _ in chunks), "inline phon tag was split across chunks")
+
+
+def test_split_text_chunks_keeps_numbers_spaces_and_lines() -> None:
+    for text, max_chars, expected in (
+        ("第一行\n第二行", 55, [("第一行", "\n"), ("第二行", "")]),
+        ("好呀。\n\n得閒再傾。", 55, [("好呀。", "。"), ("得閒再傾。", "。")]),
+        ("Hello, world. 你好", 55, [("Hello, world. 你好", "")]),
+        ("價錢係 1,000 蚊，平過 3.5 折", 14, [("價錢係 1,000 蚊，", "，"), ("平過 3.5 折", "")]),
+    ):
+        got = synth.split_text_chunks(text, max_chars=max_chars)
+        _check(got == expected, f"{text!r}: {got}")
+
+
+def test_split_text_chunks_cuts_long_clauses() -> None:
+    tag = synth.format_phon_tag("saa1 de1")
+    text = "我" * 40 + tag + "牛肉麵" + "hamburger" + "你" * 40
+    chunks = synth.split_text_chunks(text, max_chars=30)
+    _check("".join(c for c, _ in chunks) == text, f"text changed: {chunks}")
+    _check(all(len(c.replace(tag, "字")) <= 30 for c, _ in chunks), f"too long: {chunks}")
+    _check(any(tag in c for c, _ in chunks), "inline phon tag was split across chunks")
+    _check(any("hamburger" in c for c, _ in chunks), "a word was split across chunks")
+
+
+def test_missing_input_files_are_reported_before_loading_the_model(tmp_path, capsys) -> None:
+    missing = str(tmp_path / "missing.wav")
+    try:
+        synth.main(["--ref-audio", missing, "--x-vector-only", "--text", "你好"])
+    except SystemExit as error:
+        _check(error.code == 2, f"unexpected exit code {error.code}")
+    _check("--ref-audio file not found" in capsys.readouterr().err, "missing file was not reported")
 
 
 def test_stitch_chunks_and_trim_silence() -> None:
