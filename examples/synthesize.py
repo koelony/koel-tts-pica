@@ -18,10 +18,14 @@ import sys
 from pathlib import Path
 
 # A comma or full stop inside a number, such as 1,000 or 3.5, does not end a clause.
-_CLAUSE_SPLIT_RE = re.compile(r"((?:[。！？!?；;，、\n]|,(?!\d)|\.(?=\s|$))+)")
-# The units a clause without punctuation can be cut between: masked tags, Latin words, characters.
-_UNIT_RE = re.compile(r"\ue000\d+\ue001|[A-Za-z0-9][A-Za-z0-9.,'’-]*\s*|.", re.DOTALL)
-_CJK_RE = re.compile(r"[\u3400-\u9fff]")
+# Closing quotes and brackets stay with the clause they close.
+_CLAUSE_SPLIT_RE = re.compile(r"((?:[。！？!?；;，、\n]|,(?!\d)|\.(?=[\s」』”’）)】》]|$))+[」』”’）)】》]*\n*)")
+# The units an overlong clause can be cut between: masked tags, Latin words, characters. Each unit
+# keeps the punctuation after it, so no chunk starts with, or is only, punctuation.
+_UNIT_RE = re.compile(r"(?:\ue000\d+\ue001|[A-Za-z0-9][A-Za-z0-9.,'’-]*|.)[。！？!?；;：:，、,.…」』”’）)】》]*\s*", re.DOTALL)
+# Includes the supplementary planes, where some Cantonese characters such as 𠮶 are.
+_CJK_RE = re.compile(r"[\u3400-\u9fff\U00020000-\U0003ffff]")
+_PHON_SPAN_RE = re.compile(r"<\|phon_start\|>.*?<\|phon_end\|>")
 _JYUTPING_SYL_RE = re.compile(r"^([a-z]+)([1-6])$")
 
 
@@ -39,11 +43,17 @@ def format_phon_tag(jyutping_phrase: str) -> str:
     return "<|phon_start|>" + " ".join(tokens) + "<|phon_end|>"
 
 
+def _phon_placeholder(span: str) -> str:
+    """Return one character for each tagged syllable, to measure a phon span by its spoken length."""
+    return "字" * max(1, len(re.findall(r"<\|t[1-6]\|>", span)))
+
+
 def split_text_chunks(text: str, max_chars: int = 55) -> list[tuple[str, str]]:
     """Split long text on punctuation into chunks of <= max_chars visible characters.
 
     Every line starts a new chunk. A clause that is too long on its own is cut between characters
-    or Latin words.
+    or Latin words. A tagged syllable counts as one character. Lines with nothing to say, such as
+    a row of dots, are dropped.
 
     Returns a list of (chunk_text, trailing_punct) pairs so callers can insert natural pauses
     between stitched chunks. Inline <|phon_start|>...<|phon_end|> spans are kept atomic.
@@ -61,13 +71,13 @@ def split_text_chunks(text: str, max_chars: int = 55) -> list[tuple[str, str]]:
         placeholders.append(match.group(0))
         return f"\ue000{idx}\ue001"
 
-    masked = re.sub(r"<\|phon_start\|>.*?<\|phon_end\|>", _mask, cleaned)
+    masked = _PHON_SPAN_RE.sub(_mask, cleaned)
 
     def _unmask(s: str) -> str:
         return re.sub(r"\uE000(\d+)\uE001", lambda m: placeholders[int(m.group(1))], s)
 
     def _visible_len(s: str) -> int:
-        return len(re.sub(r"\uE000\d+\uE001", "字", s))
+        return len(re.sub(r"\uE000(\d+)\uE001", lambda m: _phon_placeholder(placeholders[int(m.group(1))]), s))
 
     chunks: list[tuple[str, str]] = []
     cur_text = ""
@@ -75,7 +85,7 @@ def split_text_chunks(text: str, max_chars: int = 55) -> list[tuple[str, str]]:
 
     def _flush() -> None:
         nonlocal cur_text, cur_punct
-        if cur_text.strip():
+        if re.search(r"\w", cur_text):
             chunks.append((_unmask(cur_text.strip()), cur_punct))
         cur_text = cur_punct = ""
 
@@ -94,7 +104,7 @@ def split_text_chunks(text: str, max_chars: int = 55) -> list[tuple[str, str]]:
                 cur_text += unit
         else:
             cur_text += clause
-        cur_punct = punct.strip()[-1:] or ("\n" if "\n" in punct else "")
+        cur_punct = punct.rstrip("」』”’）)】》\n")[-1:] or ("\n" if "\n" in punct else "")
         if "\n" in punct:
             _flush()
     _flush()
@@ -151,9 +161,10 @@ def stitch_chunks(wavs: list, puncts: list[str], sr: int, fade_ms: float = 5.0):
 
 def estimate_max_new_tokens(text: str) -> int:
     """Compute a conservative max_new_tokens cap (12.5 Hz codec) for a chunk."""
-    visible = re.sub(r"<\|phon_start\|>.*?<\|phon_end\|>", "字", text)
+    visible = _PHON_SPAN_RE.sub(lambda m: _phon_placeholder(m.group(0)), text)
     n_cjk = len(_CJK_RE.findall(visible))
-    n_words = len(re.findall(r"[A-Za-z0-9]+", visible))
+    # A digit can take two syllables: 50 is read as 五十.
+    n_words = len(re.findall(r"[A-Za-z]+|[0-9]", visible))
     units = max(4, n_cjk + 2 * n_words)
     est_sec = 0.45 * units + 1.5
     return max(128, min(2048, int(est_sec * 12.5 * 2.0) + 16))
@@ -175,7 +186,12 @@ def build_arg_parser() -> argparse.ArgumentParser:
     ap.add_argument("--out", type=Path, default=Path("out.wav"), help="Output 24 kHz WAV path")
     ap.add_argument("--device", default="cuda:0", help="PyTorch device map (e.g. cuda:0, cpu)")
     ap.add_argument("--dtype", choices=("bfloat16", "float16", "float32"), default="bfloat16", help="Model weight dtype")
-    ap.add_argument("--max-chars", type=int, default=55, help="Max visible characters per chunk (0 disables splitting)")
+    ap.add_argument(
+        "--max-chars",
+        type=int,
+        default=55,
+        help="Max visible characters per chunk (0 disables splitting, and audio then stops at about 160 seconds)",
+    )
     ap.add_argument("--seed", type=int, default=None, help="Optional RNG seed for reproducible sampling")
     ap.add_argument("--temperature", type=float, default=0.9, help="Talker sampling temperature")
     ap.add_argument("--top-k", type=int, default=50, help="Talker top-k")
@@ -197,7 +213,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.text_file is not None and not args.text_file.is_file():
         ap.error(f"--text-file file not found: {args.text_file}")
 
-    raw_text = args.text if args.text is not None else args.text_file.read_text(encoding="utf-8")
+    raw_text = args.text if args.text is not None else args.text_file.read_text(encoding="utf-8-sig")
     if args.max_chars > 0:
         chunks = split_text_chunks(raw_text, max_chars=args.max_chars)
     else:

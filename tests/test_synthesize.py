@@ -64,6 +64,27 @@ def test_split_text_chunks_cuts_long_clauses() -> None:
     _check(any("hamburger" in c for c, _ in chunks), "a word was split across chunks")
 
 
+def test_split_text_chunks_keeps_punctuation_with_its_clause() -> None:
+    for text, max_chars, expected in (
+        ("我" * 30 + "。", 30, [("我" * 29, ""), ("我。", "。")]),
+        ("佢話：「好呀。」跟住就走咗。", 8, [("佢話：「好呀。」", "。"), ("跟住就走咗。", "。")]),
+        ("「好呀。」\n得閒再傾。", 55, [("「好呀。」", "。"), ("得閒再傾。", "。")]),
+        ("好呀。\n……\n得閒再傾。", 55, [("好呀。", "。"), ("得閒再傾。", "。")]),
+        ("。。。", 55, []),
+    ):
+        got = synth.split_text_chunks(text, max_chars=max_chars)
+        _check(got == expected, f"{text!r}: {got}")
+
+
+def test_tagged_syllables_count_towards_length() -> None:
+    tag = synth.format_phon_tag(" ".join(["saa1"] * 40))
+    chunks = synth.split_text_chunks("我哋去食" + tag + "牛肉麵", max_chars=40)
+    _check([c for c, _ in chunks] == ["我哋去食", tag, "牛肉麵"], f"unexpected chunks: {chunks}")
+    _check(synth.estimate_max_new_tokens(tag) == synth.estimate_max_new_tokens("沙" * 40), "tagged span got a shorter cap")
+    _check(synth.estimate_max_new_tokens("𠮶" * 40) == synth.estimate_max_new_tokens("嗰" * 40), "rare character not counted")
+    _check(synth.estimate_max_new_tokens("9" * 40) > synth.estimate_max_new_tokens("9"), "digits not counted")
+
+
 def test_missing_input_files_are_reported_before_loading_the_model(tmp_path, capsys) -> None:
     missing = str(tmp_path / "missing.wav")
     try:
