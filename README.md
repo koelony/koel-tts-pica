@@ -69,7 +69,8 @@ Install the official `qwen-tts` package and audio I/O dependency (Python 3.10+, 
 pip install qwen-tts soundfile
 ```
 
-`qwen-tts` pins an exact `transformers` version, so use a new virtual environment.
+`qwen-tts` pins an exact `transformers` version, so use a new virtual environment. It may warn that SoX or `flash-attn` is
+missing. This model runs without either one.
 
 ### 1. Voice cloning with reference audio + transcript (ICL mode, recommended)
 
