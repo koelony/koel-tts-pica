@@ -17,12 +17,21 @@ Options:
   --repo ID         Hugging Face repo ID (default: koelony/koel-tts-sulphurea-preview)
   --dest DIR        Local output directory (default: ./models/koel-tts-sulphurea-preview)
   --revision REV    Git revision / branch / commit (default: main)
-  --no-verify       Skip SHA-256 verification against SHA256SUMS.txt
+  --no-verify       Skip SHA-256 verification. SHA256SUMS.txt only covers the release this
+                    checkout describes, so use this for another repo or revision.
   -h, --help        Show this help
 EOF
 }
 
 while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --repo|--dest|--revision)
+      if [[ -z "${2:-}" ]]; then
+        echo "Error: $1 needs a value" >&2
+        exit 2
+      fi
+      ;;
+  esac
   case "$1" in
     --repo)
       REPO_ID="$2"
@@ -56,6 +65,21 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 SHA_FILE="${ROOT_DIR}/SHA256SUMS.txt"
 
+SHA_CMD=()
+if [[ "${VERIFY_SHA}" == "1" ]]; then
+  if [[ ! -f "${SHA_FILE}" ]]; then
+    echo "Error: ${SHA_FILE} not found. Pass --no-verify to download without checking." >&2
+    exit 1
+  elif command -v sha256sum >/dev/null 2>&1; then
+    SHA_CMD=(sha256sum)
+  elif command -v shasum >/dev/null 2>&1; then
+    SHA_CMD=(shasum -a 256)
+  else
+    echo "Error: neither sha256sum nor shasum found. Pass --no-verify to download without checking." >&2
+    exit 1
+  fi
+fi
+
 mkdir -p "${DEST_DIR}"
 
 if command -v hf >/dev/null 2>&1; then
@@ -68,14 +92,12 @@ else
   exit 1
 fi
 
-if [[ "${VERIFY_SHA}" == "1" && -f "${SHA_FILE}" ]]; then
+if [[ "${VERIFY_SHA}" == "1" ]]; then
   echo "Verifying SHA-256 against ${SHA_FILE}..."
-  if command -v sha256sum >/dev/null 2>&1; then
-    (cd "${DEST_DIR}" && sha256sum -c "${SHA_FILE}")
-  elif command -v shasum >/dev/null 2>&1; then
-    (cd "${DEST_DIR}" && shasum -a 256 -c "${SHA_FILE}")
-  else
-    echo "Warning: neither sha256sum nor shasum found; skipping checksum check." >&2
+  if ! (cd "${DEST_DIR}" && "${SHA_CMD[@]}" -c "${SHA_FILE}"); then
+    echo "Error: the files in ${DEST_DIR} do not match SHA256SUMS.txt." >&2
+    echo "Run the download again, or pass --no-verify if you chose another --repo or --revision." >&2
+    exit 1
   fi
 fi
 
