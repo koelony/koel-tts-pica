@@ -146,8 +146,8 @@ Download weights locally and verify the SHA-256 checksums against `SHA256SUMS.tx
 ./scripts/download_from_hf.sh --dest ./models/koel-tts-sulphurea-preview
 ```
 
-Synthesize directly from the command line (automatically splits long paragraphs at punctuation boundaries with smooth
-crossfades):
+Install the inference packages with `pip install ".[inference]"`, then synthesize from the command line. Long text is
+split at punctuation and line breaks, and the parts are joined with short pauses:
 
 ```sh
 # ICL mode (reference audio + transcript)
@@ -183,6 +183,26 @@ python examples/synthesize.py \
   guided with inline `<|phon_start|>...<|phon_end|>` Jyutping tags.
 - As a preview release, long-form prosody control and hard polyphone accuracy are actively being improved for upcoming
   Sulphurea releases.
+
+## Responsible use
+
+This model can imitate a real person's voice from a few seconds of audio.
+
+- Only clone a voice when the speaker has agreed to it, and only for the use they agreed to.
+- Tell listeners that the speech is synthetic.
+- Don't use it for impersonation, fraud, harassment or misleading content.
+
+To report misuse or a security problem, email [koelony@gmail.com](mailto:koelony@gmail.com).
+
+## Development
+
+The tests need no GPU or model weights:
+
+```sh
+pip install -e ".[dev]"
+pytest
+ruff check . && ruff format --check .
+```
 
 ## Support
 
