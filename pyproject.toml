@@ -3,9 +3,9 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "koel-tts-sulphurea"
+name = "koel-tts-pica"
 version = "0.1.0"
-description = "Usage scripts and quick-start examples for Koelony Sulphurea (Hong Kong Cantonese TTS fine-tune of Qwen3-TTS-12Hz-1.7B-Base)"
+description = "Usage scripts and quick-start examples for Koelony Pica (Hong Kong Cantonese TTS fine-tune of Qwen3-TTS-12Hz-1.7B-Base)"
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.10"

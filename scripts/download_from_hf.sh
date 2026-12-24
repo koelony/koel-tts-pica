@@ -1,21 +1,21 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO_ID="koelony/koel-tts-sulphurea-preview"
-DEST_DIR="./models/koel-tts-sulphurea-preview"
+REPO_ID="koelony/koel-tts-pica-preview"
+DEST_DIR="./models/koel-tts-pica-preview"
 REVISION="main"
 VERIFY_SHA="1"
 
 usage() {
   cat <<'EOF'
-Download Koelony Sulphurea Preview BF16 weights from Hugging Face and verify SHA-256.
+Download Koelony Pica Preview BF16 weights from Hugging Face and verify SHA-256.
 
 Usage:
   ./scripts/download_from_hf.sh [options]
 
 Options:
-  --repo ID         Hugging Face repo ID (default: koelony/koel-tts-sulphurea-preview)
-  --dest DIR        Local output directory (default: ./models/koel-tts-sulphurea-preview)
+  --repo ID         Hugging Face repo ID (default: koelony/koel-tts-pica-preview)
+  --dest DIR        Local output directory (default: ./models/koel-tts-pica-preview)
   --revision REV    Git revision / branch / commit (default: main)
   --no-verify       Skip SHA-256 verification. SHA256SUMS.txt only covers the release this
                     checkout describes, so use this for another repo or revision.

@@ -1,4 +1,4 @@
-"""Pure-CPU contract tests for koel-tts-sulphurea repository and synthesize helper."""
+"""Pure-CPU contract tests for koel-tts-pica repository and synthesize helper."""
 
 from __future__ import annotations
 
@@ -117,7 +117,7 @@ def test_readme_hygiene_and_links() -> None:
     readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
     for forbidden in ("\u2014", "\u2013", "\u2015", "/home/"):
         _check(forbidden not in readme, f"forbidden token {forbidden!r} found in README.md")
-    _check("koelony/koel-tts-sulphurea-preview" in readme, "missing HF repo reference in README.md")
+    _check("koelony/koel-tts-pica-preview" in readme, "missing HF repo reference in README.md")
     _check("Qwen/Qwen3-TTS-12Hz-1.7B-Base" in readme, "missing base model credit in README.md")
     _check("buymeacoffee.com/joe2643" in readme, "missing support link in README.md")
 
