@@ -50,16 +50,22 @@ measured with [`koelony/Qwen3-ASR-1.7B-Cantonese-HK`](https://huggingface.co/koe
 | Speaker cosine similarity (`tts-test-v1`, ↑) | n/a | 0.9747 | 0.9671 | **0.9909** |
 | Natural end-of-speech completion (`tts-test-v1`, ↑) | 100.0% | 100.0% | 100.0% | **100.0%** |
 
+Speaker similarity uses the speaker encoder in `Qwen3-TTS`. Its scores sit close together: unrelated Cantonese speakers
+score about 0.86 to 0.94, and clips of the same speaker 0.95 to 0.99.
+
 ### Cantonese 6-tone & polyphone stress suite
 
-Evaluated on 292 Cantonese polyphone clusters (1,256 utterances, 4 samples per prompt across two voices) with an
-acoustic Cantonese tone judge (`w2v-BERT 2.0`):
+We ran 314 polyphone prompts, split across two voices, with 4 samples per prompt (1,256 utterances). Scores use 292 of
+them: we left out 22 prompts because the judge isn't reliable on their five readings. The judge is our own fine-tune of
+`w2v-BERT 2.0`. It agreed with a human listener on 91.8% of 158 blind-tested clips.
 
 | Metric | `VoxCPM2-ZS` (2B) | **Pica Preview (plain)** | **Pica Preview (with inline tags)** |
 |---|---:|---:|---:|
-| Polyphone 6-tone accuracy (`w2v-BERT`, ↑) | 71.49% | **78.68%** | **+9.16 pp** lift on hard polyphones |
+| Polyphone 6-tone accuracy (`w2v-BERT`, ↑) | 71.49% | **78.68%** | **96.62%** (plain: 78.94%) † |
 | Intelligibility CER on polyphone suite (↓) | 11.60% | **1.85%** | **1.93%** |
 | Monosyllabic tone error (`G-w2v`, ↓) | 22.42% | **4.74%** | **4.72%** |
+
+† From a run with 8 samples per prompt. The plain score from the same run is in brackets.
 
 ## Quick start (Python `qwen-tts`)
 
