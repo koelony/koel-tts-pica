@@ -13,8 +13,8 @@
 
 **Sulphurea** is a Hong Kong colloquial Cantonese text-to-speech model family fine-tuned from
 [`Qwen/Qwen3-TTS-12Hz-1.7B-Base`](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base). It speaks natural Hong Kong
-Cantonese with English code-switching, authentic sentence-final particles (`係`, `喺`, `嘅`, `咗`, `㗎`, `咩`, `喎`, `啦`),
-and 24 kHz zero-shot voice cloning from a short reference clip.
+Cantonese with English code-switching, colloquial words (`係`, `喺`, `嘅`, `咗`) and sentence-final particles (`㗎`, `咩`,
+`喎`, `啦`), and 24 kHz zero-shot voice cloning from a short reference clip.
 
 - **Sulphurea Preview (`koel-tts-sulphurea-preview`)**: our initial free public preview release (1.7B, 24 kHz). Built
   for colloquial Hong Kong Cantonese, Cantonese-English code-switching, and zero-shot voice cloning.
@@ -31,7 +31,7 @@ Part of [Koelony](https://koelony.com), open-source models for Hong Kong Cantone
 
 | Hugging Face repo | Format | Size | Runtime / target |
 |---|---|---:|---|
-| [`koelony/koel-tts-sulphurea-preview`](https://huggingface.co/koelony/koel-tts-sulphurea-preview) | BF16 (`safetensors`, 24 kHz, incl. 12 Hz speech tokenizer) | 4.54 GB (`3.86 GB` + `682 MB`) | `qwen-tts`, `transformers` (CUDA / ROCm) |
+| [`koelony/koel-tts-sulphurea-preview`](https://huggingface.co/koelony/koel-tts-sulphurea-preview) | BF16 (`safetensors`, 24 kHz, incl. 12 Hz speech tokenizer) | 4.54 GB (`3.86 GB` + `682 MB`) | `qwen-tts` (CUDA / ROCm) |
 
 SHA-256 checksums for weight integrity verification are included in [`SHA256SUMS.txt`](SHA256SUMS.txt).
 
@@ -68,6 +68,8 @@ Install the official `qwen-tts` package and audio I/O dependency (Python 3.10+, 
 ```sh
 pip install qwen-tts soundfile
 ```
+
+`qwen-tts` pins an exact `transformers` version, so use a new virtual environment.
 
 ### 1. Voice cloning with reference audio + transcript (ICL mode, recommended)
 
@@ -140,14 +142,22 @@ sf.write("out_tagged.wav", wavs[0], sr)
 
 ## Quick start (CLI script & local download)
 
-Download weights locally and verify the SHA-256 checksums against `SHA256SUMS.txt`:
+Get this repository and install the inference packages in a new virtual environment:
+
+```sh
+git clone https://github.com/koelony/koel-tts-sulphurea.git
+cd koel-tts-sulphurea
+pip install ".[inference]"
+```
+
+Download the weights (4.54 GB). The script checks them against `SHA256SUMS.txt`:
 
 ```sh
 ./scripts/download_from_hf.sh --dest ./models/koel-tts-sulphurea-preview
 ```
 
-Install the inference packages with `pip install ".[inference]"`, then synthesize from the command line. Long text is
-split at punctuation and line breaks, and the parts are joined with short pauses:
+Synthesize from the command line with your own reference clip as `ref.wav` and its exact transcript. Long text is split
+at punctuation and line breaks, and the parts are joined with short pauses:
 
 ```sh
 # ICL mode (reference audio + transcript)
@@ -215,7 +225,9 @@ future open-source Cantonese speech training runs: **[buymeacoffee.com/joe2643](
 - Fine-tuning strategy and product direction: [@sennett-lau](https://github.com/sennett-lau)
 
 Base model: [`Qwen3-TTS-12Hz-1.7B-Base`](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base) by the Qwen team
-(Apache-2.0).
+(Apache-2.0), described in the [Qwen3-TTS Technical Report](https://arxiv.org/abs/2601.15621). Sulphurea is a modified
+version: the main weights (`model.safetensors`) are fine-tuned, and `speech_tokenizer/model.safetensors` is the base
+model's file, unchanged.
 
 ## License
 
