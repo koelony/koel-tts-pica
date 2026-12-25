@@ -16,7 +16,7 @@
 Cantonese with English code-switching, colloquial words (`係`, `喺`, `嘅`, `咗`) and sentence-final particles (`㗎`, `咩`,
 `喎`, `啦`), and 24 kHz zero-shot voice cloning from a short reference clip.
 
-- **Pica Preview (`koel-tts-pica-preview`)**: our initial free public preview release (1.7B, 24 kHz). Built
+- **Pica Preview (`Pica-Qwen3-TTS-1.7B-Cantonese-HK-Preview`)**: our initial free public preview release (1.7B, 24 kHz). Built
   for colloquial Hong Kong Cantonese, Cantonese-English code-switching, and zero-shot voice cloning.
 - **Zero-shot voice cloning (ICL & x-vector)**: clone any speaker from a 5 to 15 second reference clip (in-context
   learning with `ref_audio` + `ref_text` for highest similarity, or `x_vector_only_mode=True` with audio only).
@@ -31,7 +31,7 @@ Part of [Koelony](https://koelony.com), open-source models for Hong Kong Cantone
 
 | Hugging Face repo | Format | Size | Runtime / target |
 |---|---|---:|---|
-| [`koelony/koel-tts-pica-preview`](https://huggingface.co/koelony/koel-tts-pica-preview) | BF16 (`safetensors`, 24 kHz, incl. 12 Hz speech tokenizer) | 4.54 GB (`3.86 GB` + `682 MB`) | `qwen-tts` (CUDA / ROCm) |
+| [`koelony/Pica-Qwen3-TTS-1.7B-Cantonese-HK-Preview`](https://huggingface.co/koelony/Pica-Qwen3-TTS-1.7B-Cantonese-HK-Preview) | BF16 (`safetensors`, 24 kHz, incl. 12 Hz speech tokenizer) | 4.54 GB (`3.86 GB` + `682 MB`) | `qwen-tts` (CUDA / ROCm) |
 
 SHA-256 checksums for weight integrity verification are included in [`SHA256SUMS.txt`](SHA256SUMS.txt).
 
@@ -89,7 +89,7 @@ import torch
 from qwen_tts import Qwen3TTSModel
 
 tts = Qwen3TTSModel.from_pretrained(
-    "koelony/koel-tts-pica-preview",
+    "koelony/Pica-Qwen3-TTS-1.7B-Cantonese-HK-Preview",
     dtype=torch.bfloat16,
     device_map="cuda:0",
 )
@@ -160,7 +160,7 @@ pip install ".[inference]"
 Download the weights (4.54 GB). The script checks them against `SHA256SUMS.txt`:
 
 ```sh
-./scripts/download_from_hf.sh --dest ./models/koel-tts-pica-preview
+./scripts/download_from_hf.sh --dest ./models/Pica-Qwen3-TTS-1.7B-Cantonese-HK-Preview
 ```
 
 Synthesize from the command line with your own reference clip as `ref.wav` and its exact transcript. Long text is split
@@ -169,7 +169,7 @@ at punctuation and line breaks, and the parts are joined with short pauses:
 ```sh
 # ICL mode (reference audio + transcript)
 python examples/synthesize.py \
-  --model ./models/koel-tts-pica-preview \
+  --model ./models/Pica-Qwen3-TTS-1.7B-Cantonese-HK-Preview \
   --ref-audio ref.wav \
   --ref-text "今日天氣咁好，不如我哋陣間出去飲杯咖啡。" \
   --text "今日放工去銅鑼灣食飯，順便行下街啦！" \
@@ -177,7 +177,7 @@ python examples/synthesize.py \
 
 # Audio-only x-vector mode
 python examples/synthesize.py \
-  --model ./models/koel-tts-pica-preview \
+  --model ./models/Pica-Qwen3-TTS-1.7B-Cantonese-HK-Preview \
   --ref-audio ref.wav \
   --x-vector-only \
   --text "呢個 Preview 版本支援香港廣東話同中英夾雜。" \
@@ -188,7 +188,7 @@ python examples/synthesize.py \
 
 | Version | Date | Hugging Face repo | Format | Notes |
 |---|---|---|---|---|
-| **Preview (`koel-tts-pica-preview`)** | 2026-12 | [`koelony/koel-tts-pica-preview`](https://huggingface.co/koelony/koel-tts-pica-preview) | BF16 (`safetensors`, 24 kHz) | Initial public preview release for Hong Kong Cantonese TTS |
+| **Preview (`Pica-Qwen3-TTS-1.7B-Cantonese-HK-Preview`)** | 2026-12 | [`koelony/Pica-Qwen3-TTS-1.7B-Cantonese-HK-Preview`](https://huggingface.co/koelony/Pica-Qwen3-TTS-1.7B-Cantonese-HK-Preview) | BF16 (`safetensors`, 24 kHz) | Initial public preview release for Hong Kong Cantonese TTS |
 
 ## Limitations
 

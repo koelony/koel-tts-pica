@@ -3,7 +3,7 @@
 
 Usage:
   python examples/synthesize.py \
-    --model koelony/koel-tts-pica-preview \
+    --model koelony/Pica-Qwen3-TTS-1.7B-Cantonese-HK-Preview \
     --ref-audio ref.wav \
     --ref-text "今日天氣咁好。" \
     --text "不如我哋陣間出去飲杯咖啡啦！" \
@@ -174,7 +174,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument(
         "--model",
-        default="koelony/koel-tts-pica-preview",
+        default="koelony/Pica-Qwen3-TTS-1.7B-Cantonese-HK-Preview",
         help="Hugging Face repo ID or local model directory",
     )
     ap.add_argument("--ref-audio", required=True, help="Path to 5 to 15 second reference voice audio (WAV/FLAC/MP3)")
