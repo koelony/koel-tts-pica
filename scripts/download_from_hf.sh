@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO_ID="koelony/koel-tts-pica-preview"
-DEST_DIR="./models/koel-tts-pica-preview"
+REPO_ID="koelony/Pica-Qwen3-TTS-1.7B-Cantonese-HK-Preview"
+DEST_DIR="./models/Pica-Qwen3-TTS-1.7B-Cantonese-HK-Preview"
 REVISION="main"
 VERIFY_SHA="1"
 
@@ -14,8 +14,8 @@ Usage:
   ./scripts/download_from_hf.sh [options]
 
 Options:
-  --repo ID         Hugging Face repo ID (default: koelony/koel-tts-pica-preview)
-  --dest DIR        Local output directory (default: ./models/koel-tts-pica-preview)
+  --repo ID         Hugging Face repo ID (default: koelony/Pica-Qwen3-TTS-1.7B-Cantonese-HK-Preview)
+  --dest DIR        Local output directory (default: ./models/Pica-Qwen3-TTS-1.7B-Cantonese-HK-Preview)
   --revision REV    Git revision / branch / commit (default: main)
   --no-verify       Skip SHA-256 verification. SHA256SUMS.txt only covers the release this
                     checkout describes, so use this for another repo or revision.
