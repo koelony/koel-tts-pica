@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
@@ -136,3 +137,20 @@ def test_required_repo_files_exist() -> None:
         "scripts/download_from_hf.sh",
     ):
         _check((REPO_ROOT / rel).is_file(), f"missing required file: {rel}")
+
+
+def test_invalid_cli_inputs_fail_before_inference(tmp_path, capsys) -> None:
+    ref = tmp_path / "ref.wav"
+    ref.touch()
+    source = tmp_path / "input.txt"
+    source.write_bytes(bytes([255]))
+    for options, message in (
+        (["--text", "你好", "--max-chars", "-1"], "--max-chars"),
+        (["--text-file", str(source)], "UTF-8"),
+        (["--text", "你好", "--out", str(ref)], "--out"),
+        (["--text-file", str(source), "--out", str(source)], "--out"),
+    ):
+        with pytest.raises(SystemExit) as error:
+            synth.main(["--ref-audio", str(ref), "--x-vector-only", *options])
+        assert error.value.code == 2
+        assert message in capsys.readouterr().err

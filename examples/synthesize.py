@@ -213,7 +213,15 @@ def main(argv: list[str] | None = None) -> int:
     if args.text_file is not None and not args.text_file.is_file():
         ap.error(f"--text-file file not found: {args.text_file}")
 
-    raw_text = args.text if args.text is not None else args.text_file.read_text(encoding="utf-8-sig")
+    if args.max_chars < 0:
+        ap.error("--max-chars must be zero or positive")
+    for source in (Path(args.ref_audio), args.text_file):
+        if source is not None and args.out.exists() and args.out.samefile(source):
+            ap.error("--out must be different from input files")
+    try:
+        raw_text = args.text if args.text is not None else args.text_file.read_text(encoding="utf-8-sig")
+    except (OSError, UnicodeError) as error:
+        ap.error(f"Cannot read --text-file as UTF-8: {error}")
     if args.max_chars > 0:
         chunks = split_text_chunks(raw_text, max_chars=args.max_chars)
     else:
