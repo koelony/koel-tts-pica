@@ -37,6 +37,9 @@ SHA-256 checksums for weight integrity verification are included in [`SHA256SUMS
 
 ## Benchmark
 
+These results are from Koelony’s evaluation. The prompt sets, reference clips and scoring scripts for these tables are
+not included in this repository.
+
 All models are evaluated at their native sample rate using a zero-shot reference voice. Speech intelligibility (CER) is
 measured with [`koelony/Qwen3-ASR-1.7B-Cantonese-HK`](https://huggingface.co/koelony/Qwen3-ASR-1.7B-Cantonese-HK)
 (Cantonese forced, OpenCC `t2s` normalised).
@@ -234,7 +237,9 @@ future open-source Cantonese speech training runs: **[buymeacoffee.com/joe2643](
 Base model: [`Qwen3-TTS-12Hz-1.7B-Base`](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base) by the Qwen team
 (Apache-2.0), described in the [Qwen3-TTS Technical Report](https://arxiv.org/abs/2601.15621). Pica is a modified
 version: the main weights (`model.safetensors`) are fine-tuned, and `speech_tokenizer/model.safetensors` is the base
-model's file, unchanged.
+model's file, unchanged. The preview also modifies `config.json` and `tokenizer_config.json`.
+Compare the [preview files](https://huggingface.co/koelony/Pica-Qwen3-TTS-1.7B-Cantonese-HK-Preview/tree/61a8c42b11799eb03f00df75d9488b2c6e899258)
+with the [upstream files](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base/tree/fd4b254389122332181a7c3db7f27e918eec64e3).
 
 ## License
 
