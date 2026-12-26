@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO_ID="koelony/Pica-Qwen3-TTS-1.7B-Cantonese-HK-Preview"
+RELEASE_REPO="koelony/Pica-Qwen3-TTS-1.7B-Cantonese-HK-Preview"
 DEST_DIR="./models/Pica-Qwen3-TTS-1.7B-Cantonese-HK-Preview"
-REVISION="main"
+RELEASE_REVISION="61a8c42b11799eb03f00df75d9488b2c6e899258"
+REPO_ID="$RELEASE_REPO"
+REVISION=""
 VERIFY_SHA="1"
 
 usage() {
@@ -16,7 +18,7 @@ Usage:
 Options:
   --repo ID         Hugging Face repo ID (default: koelony/Pica-Qwen3-TTS-1.7B-Cantonese-HK-Preview)
   --dest DIR        Local output directory (default: ./models/Pica-Qwen3-TTS-1.7B-Cantonese-HK-Preview)
-  --revision REV    Git revision / branch / commit (default: main)
+  --revision REV    Git revision / branch / commit (default: pinned preview commit, or main for other repos)
   --no-verify       Skip SHA-256 verification. SHA256SUMS.txt only covers the release this
                     checkout describes, so use this for another repo or revision.
   -h, --help        Show this help
@@ -26,7 +28,7 @@ EOF
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --repo|--dest|--revision)
-      if [[ -z "${2:-}" ]]; then
+      if [[ -z "${2:-}" || "$2" == -* ]]; then
         echo "Error: $1 needs a value" >&2
         exit 2
       fi
@@ -60,6 +62,14 @@ while [[ $# -gt 0 ]]; do
       ;;
   esac
 done
+
+if [[ -z "$REVISION" ]]; then
+  if [[ "$REPO_ID" == "$RELEASE_REPO" ]]; then
+    REVISION="$RELEASE_REVISION"
+  else
+    REVISION="main"
+  fi
+fi
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"

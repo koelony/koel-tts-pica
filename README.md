@@ -157,7 +157,7 @@ cd koel-tts-pica
 pip install ".[inference]"
 ```
 
-Download the weights (4.54 GB). The script checks them against `SHA256SUMS.txt`:
+Download the pinned preview snapshot. The script checks both weight files (4.54 GB in total) against `SHA256SUMS.txt`:
 
 ```sh
 ./scripts/download_from_hf.sh --dest ./models/Pica-Qwen3-TTS-1.7B-Cantonese-HK-Preview
