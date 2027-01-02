@@ -1,0 +1,6655 @@
+{
+  "schema_version": "hk_pronunciation_lexicon_v1",
+  "license": "Apache-2.0",
+  "description": "Curated Hong Kong Cantonese pronunciation overrides, kin-reduplication sandhi rules, and negative-control boundary guards for Koelony Pica.",
+  "counts": {
+    "entries": 396,
+    "hk_word": 386,
+    "kin_reduplication": 10,
+    "regex_rules": 27,
+    "guards": 31
+  },
+  "guards": [
+    "一行人",
+    "叔父",
+    "可以為",
+    "名額",
+    "大哥",
+    "大姊",
+    "大姐",
+    "大嫂",
+    "大行人",
+    "大行其道",
+    "大行動",
+    "大行星",
+    "姑娘",
+    "所以為",
+    "早上會",
+    "晚上會",
+    "有聲書",
+    "有聲有色",
+    "細佬",
+    "細妹",
+    "繪聲繪色",
+    "舅父",
+    "行業",
+    "表哥",
+    "表妹",
+    "表姐",
+    "表弟",
+    "話語",
+    "說話",
+    "銀行",
+    "阿姨"
+  ],
+  "entries": [
+    {
+      "term": "一樁",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "一樁",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "一",
+          "jyutping": "jat1"
+        },
+        {
+          "offset": 1,
+          "char": "樁",
+          "jyutping": "zong1"
+        }
+      ]
+    },
+    {
+      "term": "一行",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "一行",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "一",
+          "jyutping": "jat1"
+        },
+        {
+          "offset": 1,
+          "char": "行",
+          "jyutping": "hong4"
+        }
+      ]
+    },
+    {
+      "term": "下午",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "下午",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "下",
+          "jyutping": "haa6"
+        },
+        {
+          "offset": 1,
+          "char": "午",
+          "jyutping": "ng5"
+        }
+      ]
+    },
+    {
+      "term": "下樓",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "下樓",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "下",
+          "jyutping": "haa6"
+        },
+        {
+          "offset": 1,
+          "char": "樓",
+          "jyutping": "lau4"
+        }
+      ]
+    },
+    {
+      "term": "世界盃",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "世界盃",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "世",
+          "jyutping": "sai3"
+        },
+        {
+          "offset": 1,
+          "char": "界",
+          "jyutping": "gaai3"
+        },
+        {
+          "offset": 2,
+          "char": "盃",
+          "jyutping": "bui1"
+        }
+      ]
+    },
+    {
+      "term": "中旬",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "中旬",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "旬",
+          "jyutping": "ceon4"
+        }
+      ]
+    },
+    {
+      "term": "乾澀",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "乾澀",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "乾",
+          "jyutping": "gon1"
+        },
+        {
+          "offset": 1,
+          "char": "澀",
+          "jyutping": "gip3"
+        }
+      ]
+    },
+    {
+      "term": "乾癟皺縮",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "乾癟皺縮",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "乾",
+          "jyutping": "gon1"
+        },
+        {
+          "offset": 1,
+          "char": "癟",
+          "jyutping": "bit6"
+        },
+        {
+          "offset": 2,
+          "char": "皺",
+          "jyutping": "zau3"
+        },
+        {
+          "offset": 3,
+          "char": "縮",
+          "jyutping": "suk1"
+        }
+      ]
+    },
+    {
+      "term": "亂晃",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "亂晃",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "晃",
+          "jyutping": "fong2"
+        }
+      ]
+    },
+    {
+      "term": "交誼廳",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "交誼廳",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "誼",
+          "jyutping": "ji4"
+        }
+      ]
+    },
+    {
+      "term": "人造皮",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "人造皮",
+      "targets": [
+        {
+          "offset": 2,
+          "char": "皮",
+          "jyutping": "pei2"
+        }
+      ]
+    },
+    {
+      "term": "企鵝",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "企鵝",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "企",
+          "jyutping": "kei5"
+        }
+      ]
+    },
+    {
+      "term": "似的",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "似的",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "似",
+          "jyutping": "ci5"
+        }
+      ]
+    },
+    {
+      "term": "使用",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "使用",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "使",
+          "jyutping": "si2"
+        }
+      ]
+    },
+    {
+      "term": "依家",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "依家",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "依",
+          "jyutping": "ji1"
+        },
+        {
+          "offset": 1,
+          "char": "家",
+          "jyutping": "gaa1"
+        }
+      ]
+    },
+    {
+      "term": "俊朗",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "俊朗",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "俊",
+          "jyutping": "zeon3"
+        },
+        {
+          "offset": 1,
+          "char": "朗",
+          "jyutping": "long5"
+        }
+      ]
+    },
+    {
+      "term": "信邪",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "信邪",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "信",
+          "jyutping": "seon3"
+        },
+        {
+          "offset": 1,
+          "char": "邪",
+          "jyutping": "ce2"
+        }
+      ]
+    },
+    {
+      "term": "倉鴞",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "倉鴞",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "倉",
+          "jyutping": "cong1"
+        },
+        {
+          "offset": 1,
+          "char": "鴞",
+          "jyutping": "hiu1"
+        }
+      ]
+    },
+    {
+      "term": "偵緝",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "偵緝",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "緝",
+          "jyutping": "cap1"
+        }
+      ]
+    },
+    {
+      "term": "偷溜",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "偷溜",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "偷",
+          "jyutping": "tau1"
+        },
+        {
+          "offset": 1,
+          "char": "溜",
+          "jyutping": "lau1"
+        }
+      ]
+    },
+    {
+      "term": "偽造",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "偽造",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "偽",
+          "jyutping": "ngai6"
+        }
+      ]
+    },
+    {
+      "term": "傘布",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "傘布",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "傘",
+          "jyutping": "saan3"
+        },
+        {
+          "offset": 1,
+          "char": "布",
+          "jyutping": "bou3"
+        }
+      ]
+    },
+    {
+      "term": "僕人",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "僕人",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "僕",
+          "jyutping": "buk6"
+        }
+      ]
+    },
+    {
+      "term": "光禿禿",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "光禿禿",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "禿",
+          "jyutping": "tuk1"
+        },
+        {
+          "offset": 2,
+          "char": "禿",
+          "jyutping": "tuk1"
+        }
+      ]
+    },
+    {
+      "term": "內櫳",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "內櫳",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "內",
+          "jyutping": "noi6"
+        },
+        {
+          "offset": 1,
+          "char": "櫳",
+          "jyutping": "lung2"
+        }
+      ]
+    },
+    {
+      "term": "內籠",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "內籠",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "內",
+          "jyutping": "noi6"
+        },
+        {
+          "offset": 1,
+          "char": "籠",
+          "jyutping": "lung2"
+        }
+      ]
+    },
+    {
+      "term": "全禿",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "全禿",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "禿",
+          "jyutping": "tuk1"
+        }
+      ]
+    },
+    {
+      "term": "冰凍",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "冰凍",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "冰",
+          "jyutping": "bing1"
+        },
+        {
+          "offset": 1,
+          "char": "凍",
+          "jyutping": "dung3"
+        }
+      ]
+    },
+    {
+      "term": "冰釋前嫌",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "冰釋前嫌",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "釋",
+          "jyutping": "sik1"
+        },
+        {
+          "offset": 3,
+          "char": "嫌",
+          "jyutping": "jim4"
+        }
+      ]
+    },
+    {
+      "term": "冷顫",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "冷顫",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "冷",
+          "jyutping": "laang5"
+        },
+        {
+          "offset": 1,
+          "char": "顫",
+          "jyutping": "zin3"
+        }
+      ]
+    },
+    {
+      "term": "凹陷",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "凹陷",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "凹",
+          "jyutping": "nap1"
+        },
+        {
+          "offset": 1,
+          "char": "陷",
+          "jyutping": "ham6"
+        }
+      ]
+    },
+    {
+      "term": "出名",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "出名",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "名",
+          "jyutping": "meng2"
+        }
+      ]
+    },
+    {
+      "term": "出櫃",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "出櫃",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "櫃",
+          "jyutping": "gwai6"
+        }
+      ]
+    },
+    {
+      "term": "分割",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "分割",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "分",
+          "jyutping": "fan1"
+        },
+        {
+          "offset": 1,
+          "char": "割",
+          "jyutping": "got3"
+        }
+      ]
+    },
+    {
+      "term": "划算",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "划算",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "划",
+          "jyutping": "faa3"
+        }
+      ]
+    },
+    {
+      "term": "剝落",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "剝落",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "剝",
+          "jyutping": "mok1"
+        },
+        {
+          "offset": 1,
+          "char": "落",
+          "jyutping": "lok6"
+        }
+      ]
+    },
+    {
+      "term": "剪輯",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "剪輯",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "剪",
+          "jyutping": "zin2"
+        },
+        {
+          "offset": 1,
+          "char": "輯",
+          "jyutping": "cap1"
+        }
+      ]
+    },
+    {
+      "term": "功率",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "功率",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "率",
+          "jyutping": "leot2"
+        }
+      ]
+    },
+    {
+      "term": "加倍",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "加倍",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "加",
+          "jyutping": "gaa1"
+        },
+        {
+          "offset": 1,
+          "char": "倍",
+          "jyutping": "pui5"
+        }
+      ]
+    },
+    {
+      "term": "勾住",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "勾住",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "勾",
+          "jyutping": "ngau1"
+        },
+        {
+          "offset": 1,
+          "char": "住",
+          "jyutping": "zyu6"
+        }
+      ]
+    },
+    {
+      "term": "包廂",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "包廂",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "包",
+          "jyutping": "baau1"
+        },
+        {
+          "offset": 1,
+          "char": "廂",
+          "jyutping": "soeng1"
+        }
+      ]
+    },
+    {
+      "term": "危言聳聽",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "危言聳聽",
+      "targets": [
+        {
+          "offset": 2,
+          "char": "聳",
+          "jyutping": "sung2"
+        },
+        {
+          "offset": 3,
+          "char": "聽",
+          "jyutping": "ting3"
+        }
+      ]
+    },
+    {
+      "term": "危險",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "危險",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "危",
+          "jyutping": "ngai4"
+        },
+        {
+          "offset": 1,
+          "char": "險",
+          "jyutping": "him2"
+        }
+      ]
+    },
+    {
+      "term": "又妒又羨",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "又妒又羨",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "妒",
+          "jyutping": "dou3"
+        },
+        {
+          "offset": 3,
+          "char": "羨",
+          "jyutping": "sin6"
+        }
+      ]
+    },
+    {
+      "term": "反駁",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "反駁",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "反",
+          "jyutping": "faan2"
+        },
+        {
+          "offset": 1,
+          "char": "駁",
+          "jyutping": "bok3"
+        }
+      ]
+    },
+    {
+      "term": "右軚",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "右軚",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "軚",
+          "jyutping": "taai5"
+        }
+      ]
+    },
+    {
+      "term": "叼著",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "叼著",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "叼",
+          "jyutping": "diu1"
+        }
+      ]
+    },
+    {
+      "term": "吃吃竊笑",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "吃吃竊笑",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "吃",
+          "jyutping": "hek3"
+        },
+        {
+          "offset": 1,
+          "char": "吃",
+          "jyutping": "hek3"
+        },
+        {
+          "offset": 2,
+          "char": "竊",
+          "jyutping": "sit3"
+        }
+      ]
+    },
+    {
+      "term": "合輯",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "合輯",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "合",
+          "jyutping": "hap6"
+        },
+        {
+          "offset": 1,
+          "char": "輯",
+          "jyutping": "cap1"
+        }
+      ]
+    },
+    {
+      "term": "同志",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "同志",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "同",
+          "jyutping": "tung4"
+        },
+        {
+          "offset": 1,
+          "char": "志",
+          "jyutping": "zi3"
+        }
+      ]
+    },
+    {
+      "term": "吼道",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "吼道",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "吼",
+          "jyutping": "hau3"
+        }
+      ]
+    },
+    {
+      "term": "咁上下",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "咁上下",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "咁",
+          "jyutping": "gam3"
+        },
+        {
+          "offset": 2,
+          "char": "下",
+          "jyutping": "haa2"
+        }
+      ]
+    },
+    {
+      "term": "咕唧咕唧",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "咕唧咕唧",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "咕",
+          "jyutping": "gu4"
+        },
+        {
+          "offset": 1,
+          "char": "唧",
+          "jyutping": "zit1"
+        },
+        {
+          "offset": 2,
+          "char": "咕",
+          "jyutping": "gu4"
+        },
+        {
+          "offset": 3,
+          "char": "唧",
+          "jyutping": "zit1"
+        }
+      ]
+    },
+    {
+      "term": "咕噥",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "咕噥",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "咕",
+          "jyutping": "gu1"
+        },
+        {
+          "offset": 1,
+          "char": "噥",
+          "jyutping": "nung4"
+        }
+      ]
+    },
+    {
+      "term": "咖啡",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "咖啡",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "咖",
+          "jyutping": "gaa3"
+        },
+        {
+          "offset": 1,
+          "char": "啡",
+          "jyutping": "fe1"
+        }
+      ]
+    },
+    {
+      "term": "咯咯",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "咯咯",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "咯",
+          "jyutping": "gok1"
+        },
+        {
+          "offset": 1,
+          "char": "咯",
+          "jyutping": "gok1"
+        }
+      ]
+    },
+    {
+      "term": "咻咻",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "咻咻",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "咻",
+          "jyutping": "jau1"
+        },
+        {
+          "offset": 1,
+          "char": "咻",
+          "jyutping": "jau1"
+        }
+      ]
+    },
+    {
+      "term": "哄哄響",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "哄哄響",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "哄",
+          "jyutping": "hung3"
+        },
+        {
+          "offset": 1,
+          "char": "哄",
+          "jyutping": "hung3"
+        },
+        {
+          "offset": 2,
+          "char": "響",
+          "jyutping": "hoeng2"
+        }
+      ]
+    },
+    {
+      "term": "哈囉",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "哈囉",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "哈",
+          "jyutping": "haa1"
+        },
+        {
+          "offset": 1,
+          "char": "囉",
+          "jyutping": "lo1"
+        }
+      ]
+    },
+    {
+      "term": "唱膩",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "唱膩",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "膩",
+          "jyutping": "nei6"
+        }
+      ]
+    },
+    {
+      "term": "啞聲",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "啞聲",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "啞",
+          "jyutping": "aa2"
+        },
+        {
+          "offset": 1,
+          "char": "聲",
+          "jyutping": "seng1"
+        }
+      ]
+    },
+    {
+      "term": "啞面",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "啞面",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "啞",
+          "jyutping": "aa2"
+        },
+        {
+          "offset": 1,
+          "char": "面",
+          "jyutping": "min2"
+        }
+      ]
+    },
+    {
+      "term": "啼聲",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "啼聲",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "啼",
+          "jyutping": "tai4"
+        },
+        {
+          "offset": 1,
+          "char": "聲",
+          "jyutping": "sing1"
+        }
+      ]
+    },
+    {
+      "term": "喀噠",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "喀噠",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "喀",
+          "jyutping": "kaak1"
+        },
+        {
+          "offset": 1,
+          "char": "噠",
+          "jyutping": "daat1"
+        }
+      ]
+    },
+    {
+      "term": "喪屍",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "喪屍",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "喪",
+          "jyutping": "song3"
+        },
+        {
+          "offset": 1,
+          "char": "屍",
+          "jyutping": "si1"
+        }
+      ]
+    },
+    {
+      "term": "嗚咽",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "嗚咽",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "嗚",
+          "jyutping": "wu1"
+        },
+        {
+          "offset": 1,
+          "char": "咽",
+          "jyutping": "jin1"
+        }
+      ]
+    },
+    {
+      "term": "嗚哇啊啊",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "嗚哇啊啊",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "嗚",
+          "jyutping": "wu1"
+        },
+        {
+          "offset": 1,
+          "char": "哇",
+          "jyutping": "waa1"
+        },
+        {
+          "offset": 2,
+          "char": "啊",
+          "jyutping": "aa3"
+        },
+        {
+          "offset": 3,
+          "char": "啊",
+          "jyutping": "aa3"
+        }
+      ]
+    },
+    {
+      "term": "嗚嗚",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "嗚嗚",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "嗚",
+          "jyutping": "wu1"
+        },
+        {
+          "offset": 1,
+          "char": "嗚",
+          "jyutping": "wu1"
+        }
+      ]
+    },
+    {
+      "term": "嗡嗡",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "嗡嗡",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "嗡",
+          "jyutping": "jung1"
+        },
+        {
+          "offset": 1,
+          "char": "嗡",
+          "jyutping": "jung1"
+        }
+      ]
+    },
+    {
+      "term": "嗤之以鼻",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "嗤之以鼻",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "嗤",
+          "jyutping": "ci1"
+        },
+        {
+          "offset": 1,
+          "char": "之",
+          "jyutping": "zi1"
+        },
+        {
+          "offset": 2,
+          "char": "以",
+          "jyutping": "ji5"
+        },
+        {
+          "offset": 3,
+          "char": "鼻",
+          "jyutping": "bei6"
+        }
+      ]
+    },
+    {
+      "term": "嘎吱",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "嘎吱",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "嘎",
+          "jyutping": "gaa1"
+        },
+        {
+          "offset": 1,
+          "char": "吱",
+          "jyutping": "zi1"
+        }
+      ]
+    },
+    {
+      "term": "嘖嘖聲",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "嘖嘖聲",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "嘖",
+          "jyutping": "zaak3"
+        },
+        {
+          "offset": 1,
+          "char": "嘖",
+          "jyutping": "zaak3"
+        }
+      ]
+    },
+    {
+      "term": "噓噓靜",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "噓噓靜",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "噓",
+          "jyutping": "heoi1"
+        },
+        {
+          "offset": 1,
+          "char": "噓",
+          "jyutping": "heoi1"
+        },
+        {
+          "offset": 2,
+          "char": "靜",
+          "jyutping": "zing6"
+        }
+      ]
+    },
+    {
+      "term": "噓聲",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "噓聲",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "噓",
+          "jyutping": "heoi1"
+        }
+      ]
+    },
+    {
+      "term": "噗呼呼",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "噗呼呼",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "噗",
+          "jyutping": "pok3"
+        },
+        {
+          "offset": 1,
+          "char": "呼",
+          "jyutping": "fu1"
+        },
+        {
+          "offset": 2,
+          "char": "呼",
+          "jyutping": "fu1"
+        }
+      ]
+    },
+    {
+      "term": "嚮導",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "嚮導",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "嚮",
+          "jyutping": "hoeng2"
+        },
+        {
+          "offset": 1,
+          "char": "導",
+          "jyutping": "dou6"
+        }
+      ]
+    },
+    {
+      "term": "四柱大床",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "四柱大床",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "柱",
+          "jyutping": "cyu5"
+        }
+      ]
+    },
+    {
+      "term": "因應",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "因應",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "因",
+          "jyutping": "jan1"
+        },
+        {
+          "offset": 1,
+          "char": "應",
+          "jyutping": "jing3"
+        }
+      ]
+    },
+    {
+      "term": "墜毀",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "墜毀",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "墜",
+          "jyutping": "zeoi6"
+        },
+        {
+          "offset": 1,
+          "char": "毀",
+          "jyutping": "wai2"
+        }
+      ]
+    },
+    {
+      "term": "墳墓",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "墳墓",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "墳",
+          "jyutping": "fan4"
+        },
+        {
+          "offset": 1,
+          "char": "墓",
+          "jyutping": "mou6"
+        }
+      ]
+    },
+    {
+      "term": "壓迫",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "壓迫",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "壓",
+          "jyutping": "aat3"
+        },
+        {
+          "offset": 1,
+          "char": "迫",
+          "jyutping": "bik1"
+        }
+      ]
+    },
+    {
+      "term": "壽衣",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "壽衣",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "壽",
+          "jyutping": "sau6"
+        },
+        {
+          "offset": 1,
+          "char": "衣",
+          "jyutping": "ji1"
+        }
+      ]
+    },
+    {
+      "term": "大哥哥",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "大哥哥",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "大",
+          "jyutping": "daai6"
+        },
+        {
+          "offset": 1,
+          "char": "哥",
+          "jyutping": "go4"
+        },
+        {
+          "offset": 2,
+          "char": "哥",
+          "jyutping": "go1"
+        }
+      ]
+    },
+    {
+      "term": "大搖大擺",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "大搖大擺",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "搖",
+          "jyutping": "jiu4"
+        },
+        {
+          "offset": 3,
+          "char": "擺",
+          "jyutping": "baai2"
+        }
+      ]
+    },
+    {
+      "term": "大理石",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "大理石",
+      "targets": [
+        {
+          "offset": 2,
+          "char": "石",
+          "jyutping": "sek6"
+        }
+      ]
+    },
+    {
+      "term": "天吶",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "天吶",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "天",
+          "jyutping": "tin1"
+        },
+        {
+          "offset": 1,
+          "char": "吶",
+          "jyutping": "naa3"
+        }
+      ]
+    },
+    {
+      "term": "太太",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "太太",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "太",
+          "jyutping": "taai2"
+        }
+      ]
+    },
+    {
+      "term": "失事",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "失事",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "失",
+          "jyutping": "sat1"
+        },
+        {
+          "offset": 1,
+          "char": "事",
+          "jyutping": "si6"
+        }
+      ]
+    },
+    {
+      "term": "妻子",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "妻子",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "妻",
+          "jyutping": "cai1"
+        },
+        {
+          "offset": 1,
+          "char": "子",
+          "jyutping": "zi2"
+        }
+      ]
+    },
+    {
+      "term": "姨丈",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "姨丈",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "姨",
+          "jyutping": "ji4"
+        }
+      ]
+    },
+    {
+      "term": "媚術",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "媚術",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "媚",
+          "jyutping": "mei4"
+        }
+      ]
+    },
+    {
+      "term": "宛若",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "宛若",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "宛",
+          "jyutping": "jyun2"
+        }
+      ]
+    },
+    {
+      "term": "寢室",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "寢室",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "寢",
+          "jyutping": "cam2"
+        },
+        {
+          "offset": 1,
+          "char": "室",
+          "jyutping": "sat1"
+        }
+      ]
+    },
+    {
+      "term": "寵壞",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "寵壞",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "寵",
+          "jyutping": "cung2"
+        },
+        {
+          "offset": 1,
+          "char": "壞",
+          "jyutping": "waai6"
+        }
+      ]
+    },
+    {
+      "term": "專輯",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "專輯",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "專",
+          "jyutping": "zyun1"
+        },
+        {
+          "offset": 1,
+          "char": "輯",
+          "jyutping": "cap1"
+        }
+      ]
+    },
+    {
+      "term": "尖銳",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "尖銳",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "尖",
+          "jyutping": "zim1"
+        },
+        {
+          "offset": 1,
+          "char": "銳",
+          "jyutping": "jeoi6"
+        }
+      ]
+    },
+    {
+      "term": "尾蓋",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "尾蓋",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "蓋",
+          "jyutping": "goi3"
+        }
+      ]
+    },
+    {
+      "term": "嶄新",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "嶄新",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "嶄",
+          "jyutping": "zaam3"
+        },
+        {
+          "offset": 1,
+          "char": "新",
+          "jyutping": "san1"
+        }
+      ]
+    },
+    {
+      "term": "左臂",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "左臂",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "左",
+          "jyutping": "zo2"
+        },
+        {
+          "offset": 1,
+          "char": "臂",
+          "jyutping": "bei3"
+        }
+      ]
+    },
+    {
+      "term": "左軚",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "左軚",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "左",
+          "jyutping": "zo2"
+        },
+        {
+          "offset": 1,
+          "char": "軚",
+          "jyutping": "taai5"
+        }
+      ]
+    },
+    {
+      "term": "巫師",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "巫師",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "巫",
+          "jyutping": "mou4"
+        },
+        {
+          "offset": 1,
+          "char": "師",
+          "jyutping": "si1"
+        }
+      ]
+    },
+    {
+      "term": "平價",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "平價",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "平",
+          "jyutping": "peng4"
+        }
+      ]
+    },
+    {
+      "term": "平整",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "平整",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "平",
+          "jyutping": "ping4"
+        },
+        {
+          "offset": 1,
+          "char": "整",
+          "jyutping": "zing2"
+        }
+      ]
+    },
+    {
+      "term": "平靚正",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "平靚正",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "平",
+          "jyutping": "peng4"
+        },
+        {
+          "offset": 1,
+          "char": "靚",
+          "jyutping": "leng3"
+        },
+        {
+          "offset": 2,
+          "char": "正",
+          "jyutping": "zeng3"
+        }
+      ]
+    },
+    {
+      "term": "年輕",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "年輕",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "輕",
+          "jyutping": "hing1"
+        }
+      ]
+    },
+    {
+      "term": "幼雛",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "幼雛",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "雛",
+          "jyutping": "co1"
+        }
+      ]
+    },
+    {
+      "term": "幾聲",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "幾聲",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "聲",
+          "jyutping": "seng1"
+        }
+      ]
+    },
+    {
+      "term": "床舖",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "床舖",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "舖",
+          "jyutping": "pou3"
+        }
+      ]
+    },
+    {
+      "term": "座廁",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "座廁",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "廁",
+          "jyutping": "ci3"
+        }
+      ]
+    },
+    {
+      "term": "廂房",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "廂房",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "廂",
+          "jyutping": "soeng1"
+        }
+      ]
+    },
+    {
+      "term": "廢話",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "廢話",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "話",
+          "jyutping": "waa2"
+        }
+      ]
+    },
+    {
+      "term": "廣州話",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "廣州話",
+      "targets": [
+        {
+          "offset": 2,
+          "char": "話",
+          "jyutping": "waa2"
+        }
+      ]
+    },
+    {
+      "term": "廣東話",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "廣東話",
+      "targets": [
+        {
+          "offset": 2,
+          "char": "話",
+          "jyutping": "waa2"
+        }
+      ]
+    },
+    {
+      "term": "引述",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "引述",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "引",
+          "jyutping": "jan5"
+        },
+        {
+          "offset": 1,
+          "char": "述",
+          "jyutping": "seot6"
+        }
+      ]
+    },
+    {
+      "term": "彆扭",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "彆扭",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "彆",
+          "jyutping": "bit3"
+        },
+        {
+          "offset": 1,
+          "char": "扭",
+          "jyutping": "nau2"
+        }
+      ]
+    },
+    {
+      "term": "快捷",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "快捷",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "捷",
+          "jyutping": "zit3"
+        }
+      ]
+    },
+    {
+      "term": "怪喲",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "怪喲",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "怪",
+          "jyutping": "gwaai3"
+        },
+        {
+          "offset": 1,
+          "char": "喲",
+          "jyutping": "jo1"
+        }
+      ]
+    },
+    {
+      "term": "悄聲",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "悄聲",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "悄",
+          "jyutping": "ciu2"
+        },
+        {
+          "offset": 1,
+          "char": "聲",
+          "jyutping": "seng1"
+        }
+      ]
+    },
+    {
+      "term": "悲慘",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "悲慘",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "悲",
+          "jyutping": "bei1"
+        },
+        {
+          "offset": 1,
+          "char": "慘",
+          "jyutping": "caam2"
+        }
+      ]
+    },
+    {
+      "term": "悽慘",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "悽慘",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "悽",
+          "jyutping": "cai1"
+        },
+        {
+          "offset": 1,
+          "char": "慘",
+          "jyutping": "caam2"
+        }
+      ]
+    },
+    {
+      "term": "想必",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "想必",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "想",
+          "jyutping": "soeng2"
+        },
+        {
+          "offset": 1,
+          "char": "必",
+          "jyutping": "bit1"
+        }
+      ]
+    },
+    {
+      "term": "愚昧",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "愚昧",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "愚",
+          "jyutping": "jyu4"
+        },
+        {
+          "offset": 1,
+          "char": "昧",
+          "jyutping": "mui6"
+        }
+      ]
+    },
+    {
+      "term": "慍怒",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "慍怒",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "慍",
+          "jyutping": "wan3"
+        },
+        {
+          "offset": 1,
+          "char": "怒",
+          "jyutping": "nou6"
+        }
+      ]
+    },
+    {
+      "term": "慘白",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "慘白",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "慘",
+          "jyutping": "caam2"
+        }
+      ]
+    },
+    {
+      "term": "慶幸",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "慶幸",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "慶",
+          "jyutping": "hing3"
+        },
+        {
+          "offset": 1,
+          "char": "幸",
+          "jyutping": "hang6"
+        }
+      ]
+    },
+    {
+      "term": "憑依",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "憑依",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "憑",
+          "jyutping": "pang4"
+        },
+        {
+          "offset": 1,
+          "char": "依",
+          "jyutping": "ji1"
+        }
+      ]
+    },
+    {
+      "term": "憤怒",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "憤怒",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "憤",
+          "jyutping": "fan5"
+        }
+      ]
+    },
+    {
+      "term": "懶洋洋",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "懶洋洋",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "懶",
+          "jyutping": "laan5"
+        }
+      ]
+    },
+    {
+      "term": "懸掛",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "懸掛",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "懸",
+          "jyutping": "jyun4"
+        },
+        {
+          "offset": 1,
+          "char": "掛",
+          "jyutping": "gwaa3"
+        }
+      ]
+    },
+    {
+      "term": "懸案",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "懸案",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "懸",
+          "jyutping": "jyun4"
+        },
+        {
+          "offset": 1,
+          "char": "案",
+          "jyutping": "on3"
+        }
+      ]
+    },
+    {
+      "term": "戳到",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "戳到",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "戳",
+          "jyutping": "coek3"
+        },
+        {
+          "offset": 1,
+          "char": "到",
+          "jyutping": "dou2"
+        }
+      ]
+    },
+    {
+      "term": "扭軚",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "扭軚",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "扭",
+          "jyutping": "nau2"
+        },
+        {
+          "offset": 1,
+          "char": "軚",
+          "jyutping": "taai5"
+        }
+      ]
+    },
+    {
+      "term": "抓撓",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "抓撓",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "抓",
+          "jyutping": "zaau2"
+        },
+        {
+          "offset": 1,
+          "char": "撓",
+          "jyutping": "naau4"
+        }
+      ]
+    },
+    {
+      "term": "折斷",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "折斷",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "折",
+          "jyutping": "zit3"
+        }
+      ]
+    },
+    {
+      "term": "抵擋",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "抵擋",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "抵",
+          "jyutping": "dai2"
+        },
+        {
+          "offset": 1,
+          "char": "擋",
+          "jyutping": "dong2"
+        }
+      ]
+    },
+    {
+      "term": "拋錨",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "拋錨",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "錨",
+          "jyutping": "maau4"
+        }
+      ]
+    },
+    {
+      "term": "挖苦",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "挖苦",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "挖",
+          "jyutping": "waa1"
+        },
+        {
+          "offset": 1,
+          "char": "苦",
+          "jyutping": "fu2"
+        }
+      ]
+    },
+    {
+      "term": "振筆疾書",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "振筆疾書",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "振",
+          "jyutping": "zan3"
+        },
+        {
+          "offset": 1,
+          "char": "筆",
+          "jyutping": "bat1"
+        },
+        {
+          "offset": 2,
+          "char": "疾",
+          "jyutping": "zat6"
+        }
+      ]
+    },
+    {
+      "term": "捲鬚",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "捲鬚",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "捲",
+          "jyutping": "gyun2"
+        },
+        {
+          "offset": 1,
+          "char": "鬚",
+          "jyutping": "sou1"
+        }
+      ]
+    },
+    {
+      "term": "掐死",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "掐死",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "掐",
+          "jyutping": "haap3"
+        }
+      ]
+    },
+    {
+      "term": "掙扎",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "掙扎",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "掙",
+          "jyutping": "zang1"
+        }
+      ]
+    },
+    {
+      "term": "掙脫",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "掙脫",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "掙",
+          "jyutping": "zang1"
+        },
+        {
+          "offset": 1,
+          "char": "脫",
+          "jyutping": "tyut3"
+        }
+      ]
+    },
+    {
+      "term": "掛簾",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "掛簾",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "簾",
+          "jyutping": "lim2"
+        }
+      ]
+    },
+    {
+      "term": "揉皺",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "揉皺",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "揉",
+          "jyutping": "jau4"
+        },
+        {
+          "offset": 1,
+          "char": "皺",
+          "jyutping": "zau3"
+        }
+      ]
+    },
+    {
+      "term": "搗亂",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "搗亂",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "搗",
+          "jyutping": "dou2"
+        },
+        {
+          "offset": 1,
+          "char": "亂",
+          "jyutping": "lyun6"
+        }
+      ]
+    },
+    {
+      "term": "摯友",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "摯友",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "摯",
+          "jyutping": "zi3"
+        },
+        {
+          "offset": 1,
+          "char": "友",
+          "jyutping": "jau5"
+        }
+      ]
+    },
+    {
+      "term": "摯愛",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "摯愛",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "摯",
+          "jyutping": "zi3"
+        },
+        {
+          "offset": 1,
+          "char": "愛",
+          "jyutping": "oi3"
+        }
+      ]
+    },
+    {
+      "term": "撒謊",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "撒謊",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "撒",
+          "jyutping": "saat3"
+        },
+        {
+          "offset": 1,
+          "char": "謊",
+          "jyutping": "fong1"
+        }
+      ]
+    },
+    {
+      "term": "撥桿",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "撥桿",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "桿",
+          "jyutping": "gon1"
+        }
+      ]
+    },
+    {
+      "term": "撲向",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "撲向",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "撲",
+          "jyutping": "pok3"
+        }
+      ]
+    },
+    {
+      "term": "擋風玻璃",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "擋風玻璃",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "擋",
+          "jyutping": "dong2"
+        }
+      ]
+    },
+    {
+      "term": "攤開",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "攤開",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "攤",
+          "jyutping": "taan1"
+        }
+      ]
+    },
+    {
+      "term": "數度",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "數度",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "數",
+          "jyutping": "sou3"
+        }
+      ]
+    },
+    {
+      "term": "斗大",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "斗大",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "斗",
+          "jyutping": "dau2"
+        },
+        {
+          "offset": 1,
+          "char": "大",
+          "jyutping": "daai6"
+        }
+      ]
+    },
+    {
+      "term": "斧柄",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "斧柄",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "柄",
+          "jyutping": "beng3"
+        }
+      ]
+    },
+    {
+      "term": "晃來盪去",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "晃來盪去",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "晃",
+          "jyutping": "fong2"
+        },
+        {
+          "offset": 2,
+          "char": "盪",
+          "jyutping": "dong6"
+        }
+      ]
+    },
+    {
+      "term": "普通話",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "普通話",
+      "targets": [
+        {
+          "offset": 2,
+          "char": "話",
+          "jyutping": "waa2"
+        }
+      ]
+    },
+    {
+      "term": "暈眩",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "暈眩",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "眩",
+          "jyutping": "jyun4"
+        }
+      ]
+    },
+    {
+      "term": "曱甴",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "曱甴",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "曱",
+          "jyutping": "gaat6"
+        },
+        {
+          "offset": 1,
+          "char": "甴",
+          "jyutping": "zaat2"
+        }
+      ]
+    },
+    {
+      "term": "朦朧",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "朦朧",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "朦",
+          "jyutping": "mung4"
+        },
+        {
+          "offset": 1,
+          "char": "朧",
+          "jyutping": "lung4"
+        }
+      ]
+    },
+    {
+      "term": "未婚",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "未婚",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "未",
+          "jyutping": "mei6"
+        },
+        {
+          "offset": 1,
+          "char": "婚",
+          "jyutping": "fan1"
+        }
+      ]
+    },
+    {
+      "term": "杵在原地",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "杵在原地",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "杵",
+          "jyutping": "cyu5"
+        }
+      ]
+    },
+    {
+      "term": "桶子",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "桶子",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "桶",
+          "jyutping": "tung2"
+        },
+        {
+          "offset": 1,
+          "char": "子",
+          "jyutping": "zi2"
+        }
+      ]
+    },
+    {
+      "term": "橫掂",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "橫掂",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "橫",
+          "jyutping": "waang4"
+        },
+        {
+          "offset": 1,
+          "char": "掂",
+          "jyutping": "dim6"
+        }
+      ]
+    },
+    {
+      "term": "橫桿",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "橫桿",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "橫",
+          "jyutping": "waang4"
+        },
+        {
+          "offset": 1,
+          "char": "桿",
+          "jyutping": "gon3"
+        }
+      ]
+    },
+    {
+      "term": "櫥櫃",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "櫥櫃",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "櫥",
+          "jyutping": "cyu4"
+        }
+      ]
+    },
+    {
+      "term": "欽佩",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "欽佩",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "欽",
+          "jyutping": "jam1"
+        },
+        {
+          "offset": 1,
+          "char": "佩",
+          "jyutping": "pui3"
+        }
+      ]
+    },
+    {
+      "term": "正確",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "正確",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "正",
+          "jyutping": "zing3"
+        },
+        {
+          "offset": 1,
+          "char": "確",
+          "jyutping": "kok3"
+        }
+      ]
+    },
+    {
+      "term": "死翹翹",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "死翹翹",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "翹",
+          "jyutping": "kiu4"
+        },
+        {
+          "offset": 2,
+          "char": "翹",
+          "jyutping": "kiu4"
+        }
+      ]
+    },
+    {
+      "term": "死者",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "死者",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "死",
+          "jyutping": "sei2"
+        },
+        {
+          "offset": 1,
+          "char": "者",
+          "jyutping": "ze2"
+        }
+      ]
+    },
+    {
+      "term": "殆盡",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "殆盡",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "殆",
+          "jyutping": "toi5"
+        },
+        {
+          "offset": 1,
+          "char": "盡",
+          "jyutping": "zeon6"
+        }
+      ]
+    },
+    {
+      "term": "殘骸",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "殘骸",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "骸",
+          "jyutping": "haai4"
+        }
+      ]
+    },
+    {
+      "term": "殭屍",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "殭屍",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "殭",
+          "jyutping": "goeng1"
+        },
+        {
+          "offset": 1,
+          "char": "屍",
+          "jyutping": "si1"
+        }
+      ]
+    },
+    {
+      "term": "殺光",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "殺光",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "殺",
+          "jyutping": "saat3"
+        },
+        {
+          "offset": 1,
+          "char": "光",
+          "jyutping": "gwong1"
+        }
+      ]
+    },
+    {
+      "term": "毛毯",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "毛毯",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "毛",
+          "jyutping": "mou4"
+        }
+      ]
+    },
+    {
+      "term": "毫無",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "毫無",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "毫",
+          "jyutping": "hou4"
+        },
+        {
+          "offset": 1,
+          "char": "無",
+          "jyutping": "mou4"
+        }
+      ]
+    },
+    {
+      "term": "洩漏",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "洩漏",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "洩",
+          "jyutping": "sit3"
+        },
+        {
+          "offset": 1,
+          "char": "漏",
+          "jyutping": "lau6"
+        }
+      ]
+    },
+    {
+      "term": "海鷗",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "海鷗",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "海",
+          "jyutping": "hoi2"
+        },
+        {
+          "offset": 1,
+          "char": "鷗",
+          "jyutping": "au1"
+        }
+      ]
+    },
+    {
+      "term": "涉入",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "涉入",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "涉",
+          "jyutping": "sip3"
+        },
+        {
+          "offset": 1,
+          "char": "入",
+          "jyutping": "jap6"
+        }
+      ]
+    },
+    {
+      "term": "淒厲",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "淒厲",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "淒",
+          "jyutping": "cai1"
+        },
+        {
+          "offset": 1,
+          "char": "厲",
+          "jyutping": "lai6"
+        }
+      ]
+    },
+    {
+      "term": "淵源",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "淵源",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "淵",
+          "jyutping": "jyun1"
+        },
+        {
+          "offset": 1,
+          "char": "源",
+          "jyutping": "jyun4"
+        }
+      ]
+    },
+    {
+      "term": "溜到",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "溜到",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "溜",
+          "jyutping": "lau6"
+        }
+      ]
+    },
+    {
+      "term": "溢價",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "溢價",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "溢",
+          "jyutping": "jat6"
+        },
+        {
+          "offset": 1,
+          "char": "價",
+          "jyutping": "gaa3"
+        }
+      ]
+    },
+    {
+      "term": "漲紅",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "漲紅",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "漲",
+          "jyutping": "zoeng3"
+        },
+        {
+          "offset": 1,
+          "char": "紅",
+          "jyutping": "hung4"
+        }
+      ]
+    },
+    {
+      "term": "瀏覽",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "瀏覽",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "瀏",
+          "jyutping": "lau4"
+        },
+        {
+          "offset": 1,
+          "char": "覽",
+          "jyutping": "laam5"
+        }
+      ]
+    },
+    {
+      "term": "瀕臨崩潰",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "瀕臨崩潰",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "瀕",
+          "jyutping": "pan4"
+        },
+        {
+          "offset": 1,
+          "char": "臨",
+          "jyutping": "lam4"
+        },
+        {
+          "offset": 2,
+          "char": "崩",
+          "jyutping": "bang1"
+        },
+        {
+          "offset": 3,
+          "char": "潰",
+          "jyutping": "kui2"
+        }
+      ]
+    },
+    {
+      "term": "炫目",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "炫目",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "炫",
+          "jyutping": "jyun6"
+        }
+      ]
+    },
+    {
+      "term": "為止",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "為止",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "為",
+          "jyutping": "wai4"
+        },
+        {
+          "offset": 1,
+          "char": "止",
+          "jyutping": "zi2"
+        }
+      ]
+    },
+    {
+      "term": "烏賊",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "烏賊",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "賊",
+          "jyutping": "caak6"
+        }
+      ]
+    },
+    {
+      "term": "燃燒",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "燃燒",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "燃",
+          "jyutping": "jin4"
+        },
+        {
+          "offset": 1,
+          "char": "燒",
+          "jyutping": "siu1"
+        }
+      ]
+    },
+    {
+      "term": "燙捲",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "燙捲",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "燙",
+          "jyutping": "tong3"
+        },
+        {
+          "offset": 1,
+          "char": "捲",
+          "jyutping": "gyun2"
+        }
+      ]
+    },
+    {
+      "term": "燭臺",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "燭臺",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "燭",
+          "jyutping": "zuk1"
+        },
+        {
+          "offset": 1,
+          "char": "臺",
+          "jyutping": "toi4"
+        }
+      ]
+    },
+    {
+      "term": "燻黑",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "燻黑",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "燻",
+          "jyutping": "fan1"
+        },
+        {
+          "offset": 1,
+          "char": "黑",
+          "jyutping": "hak1"
+        }
+      ]
+    },
+    {
+      "term": "牌簿",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "牌簿",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "牌",
+          "jyutping": "paai4"
+        },
+        {
+          "offset": 1,
+          "char": "簿",
+          "jyutping": "bou2"
+        }
+      ]
+    },
+    {
+      "term": "特輯",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "特輯",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "特",
+          "jyutping": "dak6"
+        },
+        {
+          "offset": 1,
+          "char": "輯",
+          "jyutping": "cap1"
+        }
+      ]
+    },
+    {
+      "term": "犧牲品",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "犧牲品",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "犧",
+          "jyutping": "hei1"
+        },
+        {
+          "offset": 1,
+          "char": "牲",
+          "jyutping": "sang1"
+        },
+        {
+          "offset": 2,
+          "char": "品",
+          "jyutping": "ban2"
+        }
+      ]
+    },
+    {
+      "term": "獅子",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "獅子",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "獅",
+          "jyutping": "si1"
+        }
+      ]
+    },
+    {
+      "term": "獅心",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "獅心",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "獅",
+          "jyutping": "si1"
+        },
+        {
+          "offset": 1,
+          "char": "心",
+          "jyutping": "sam1"
+        }
+      ]
+    },
+    {
+      "term": "獎盃",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "獎盃",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "獎",
+          "jyutping": "zoeng2"
+        },
+        {
+          "offset": 1,
+          "char": "盃",
+          "jyutping": "bui1"
+        }
+      ]
+    },
+    {
+      "term": "獵獅",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "獵獅",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "獵",
+          "jyutping": "lip6"
+        },
+        {
+          "offset": 1,
+          "char": "獅",
+          "jyutping": "si1"
+        }
+      ]
+    },
+    {
+      "term": "獵豬犬",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "獵豬犬",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "豬",
+          "jyutping": "zyu1"
+        },
+        {
+          "offset": 2,
+          "char": "犬",
+          "jyutping": "hyun2"
+        }
+      ]
+    },
+    {
+      "term": "理論",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "理論",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "論",
+          "jyutping": "leon6"
+        }
+      ]
+    },
+    {
+      "term": "畢竟",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "畢竟",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "畢",
+          "jyutping": "bat1"
+        },
+        {
+          "offset": 1,
+          "char": "竟",
+          "jyutping": "ging2"
+        }
+      ]
+    },
+    {
+      "term": "畫面",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "畫面",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "畫",
+          "jyutping": "waa2"
+        },
+        {
+          "offset": 1,
+          "char": "面",
+          "jyutping": "min2"
+        }
+      ]
+    },
+    {
+      "term": "痙攣",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "痙攣",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "攣",
+          "jyutping": "lyun4"
+        }
+      ]
+    },
+    {
+      "term": "瘋狂",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "瘋狂",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "瘋",
+          "jyutping": "fung1"
+        },
+        {
+          "offset": 1,
+          "char": "狂",
+          "jyutping": "kwong4"
+        }
+      ]
+    },
+    {
+      "term": "癱坐",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "癱坐",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "癱",
+          "jyutping": "taan1"
+        }
+      ]
+    },
+    {
+      "term": "皮革",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "皮革",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "皮",
+          "jyutping": "pei4"
+        },
+        {
+          "offset": 1,
+          "char": "革",
+          "jyutping": "gaak3"
+        }
+      ]
+    },
+    {
+      "term": "皺巴巴",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "皺巴巴",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "皺",
+          "jyutping": "zau3"
+        }
+      ]
+    },
+    {
+      "term": "盤旋",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "盤旋",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "盤",
+          "jyutping": "pun4"
+        },
+        {
+          "offset": 1,
+          "char": "旋",
+          "jyutping": "syun4"
+        }
+      ]
+    },
+    {
+      "term": "看吧",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "看吧",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "看",
+          "jyutping": "hon3"
+        },
+        {
+          "offset": 1,
+          "char": "吧",
+          "jyutping": "baa6"
+        }
+      ]
+    },
+    {
+      "term": "真摯",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "真摯",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "真",
+          "jyutping": "zan1"
+        },
+        {
+          "offset": 1,
+          "char": "摯",
+          "jyutping": "zi3"
+        }
+      ]
+    },
+    {
+      "term": "眼睜睜",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "眼睜睜",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "睜",
+          "jyutping": "zang1"
+        },
+        {
+          "offset": 2,
+          "char": "睜",
+          "jyutping": "zang1"
+        }
+      ]
+    },
+    {
+      "term": "睜睜",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "睜睜",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "睜",
+          "jyutping": "zang1"
+        },
+        {
+          "offset": 1,
+          "char": "睜",
+          "jyutping": "zang1"
+        }
+      ]
+    },
+    {
+      "term": "瞇眼",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "瞇眼",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "瞇",
+          "jyutping": "mei1"
+        },
+        {
+          "offset": 1,
+          "char": "眼",
+          "jyutping": "ngaan5"
+        }
+      ]
+    },
+    {
+      "term": "瞇起",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "瞇起",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "瞇",
+          "jyutping": "mai5"
+        },
+        {
+          "offset": 1,
+          "char": "起",
+          "jyutping": "hei2"
+        }
+      ]
+    },
+    {
+      "term": "矩形",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "矩形",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "矩",
+          "jyutping": "geoi2"
+        },
+        {
+          "offset": 1,
+          "char": "形",
+          "jyutping": "jing4"
+        }
+      ]
+    },
+    {
+      "term": "石弩",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "石弩",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "石",
+          "jyutping": "sek6"
+        },
+        {
+          "offset": 1,
+          "char": "弩",
+          "jyutping": "nou5"
+        }
+      ]
+    },
+    {
+      "term": "碗櫥",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "碗櫥",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "碗",
+          "jyutping": "wun2"
+        },
+        {
+          "offset": 1,
+          "char": "櫥",
+          "jyutping": "cyu4"
+        }
+      ]
+    },
+    {
+      "term": "磷酸",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "磷酸",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "磷",
+          "jyutping": "leon4"
+        }
+      ]
+    },
+    {
+      "term": "稀稀落落",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "稀稀落落",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "稀",
+          "jyutping": "hei1"
+        },
+        {
+          "offset": 1,
+          "char": "稀",
+          "jyutping": "hei1"
+        }
+      ]
+    },
+    {
+      "term": "稱為",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "稱為",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "稱",
+          "jyutping": "cing1"
+        },
+        {
+          "offset": 1,
+          "char": "為",
+          "jyutping": "wai4"
+        }
+      ]
+    },
+    {
+      "term": "空隙",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "空隙",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "空",
+          "jyutping": "hung1"
+        },
+        {
+          "offset": 1,
+          "char": "隙",
+          "jyutping": "kwik1"
+        }
+      ]
+    },
+    {
+      "term": "窘境",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "窘境",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "窘",
+          "jyutping": "kwan3"
+        }
+      ]
+    },
+    {
+      "term": "竊盜",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "竊盜",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "竊",
+          "jyutping": "sit3"
+        }
+      ]
+    },
+    {
+      "term": "立獅",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "立獅",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "立",
+          "jyutping": "lap6"
+        },
+        {
+          "offset": 1,
+          "char": "獅",
+          "jyutping": "si1"
+        }
+      ]
+    },
+    {
+      "term": "笑話",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "笑話",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "話",
+          "jyutping": "waa2"
+        }
+      ]
+    },
+    {
+      "term": "算啦",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "算啦",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "算",
+          "jyutping": "syun3"
+        },
+        {
+          "offset": 1,
+          "char": "啦",
+          "jyutping": "laa1"
+        }
+      ]
+    },
+    {
+      "term": "約莫",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "約莫",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "約",
+          "jyutping": "joek3"
+        }
+      ]
+    },
+    {
+      "term": "紅獅",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "紅獅",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "紅",
+          "jyutping": "hung4"
+        },
+        {
+          "offset": 1,
+          "char": "獅",
+          "jyutping": "si1"
+        }
+      ]
+    },
+    {
+      "term": "紙鎮",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "紙鎮",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "紙",
+          "jyutping": "zi2"
+        },
+        {
+          "offset": 1,
+          "char": "鎮",
+          "jyutping": "zan3"
+        }
+      ]
+    },
+    {
+      "term": "級長",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "級長",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "長",
+          "jyutping": "zoeng2"
+        }
+      ]
+    },
+    {
+      "term": "細聲",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "細聲",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "聲",
+          "jyutping": "seng1"
+        }
+      ]
+    },
+    {
+      "term": "結他",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "結他",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "結",
+          "jyutping": "git3"
+        },
+        {
+          "offset": 1,
+          "char": "他",
+          "jyutping": "taa1"
+        }
+      ]
+    },
+    {
+      "term": "綽綽有餘",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "綽綽有餘",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "綽",
+          "jyutping": "coek3"
+        },
+        {
+          "offset": 1,
+          "char": "綽",
+          "jyutping": "coek3"
+        }
+      ]
+    },
+    {
+      "term": "緊抓",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "緊抓",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "緊",
+          "jyutping": "gan2"
+        },
+        {
+          "offset": 1,
+          "char": "抓",
+          "jyutping": "zaau2"
+        }
+      ]
+    },
+    {
+      "term": "線路",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "線路",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "線",
+          "jyutping": "sin3"
+        },
+        {
+          "offset": 1,
+          "char": "路",
+          "jyutping": "lou6"
+        }
+      ]
+    },
+    {
+      "term": "緝拿",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "緝拿",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "緝",
+          "jyutping": "cap1"
+        },
+        {
+          "offset": 1,
+          "char": "拿",
+          "jyutping": "naa4"
+        }
+      ]
+    },
+    {
+      "term": "緝毒",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "緝毒",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "緝",
+          "jyutping": "cap1"
+        },
+        {
+          "offset": 1,
+          "char": "毒",
+          "jyutping": "duk6"
+        }
+      ]
+    },
+    {
+      "term": "編輯",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "編輯",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "編",
+          "jyutping": "pin1"
+        },
+        {
+          "offset": 1,
+          "char": "輯",
+          "jyutping": "cap1"
+        }
+      ]
+    },
+    {
+      "term": "縫補",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "縫補",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "縫",
+          "jyutping": "fung4"
+        }
+      ]
+    },
+    {
+      "term": "縫進",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "縫進",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "縫",
+          "jyutping": "fung4"
+        }
+      ]
+    },
+    {
+      "term": "繃出",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "繃出",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "繃",
+          "jyutping": "bang1"
+        }
+      ]
+    },
+    {
+      "term": "繼姊",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "繼姊",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "繼",
+          "jyutping": "gai3"
+        },
+        {
+          "offset": 1,
+          "char": "姊",
+          "jyutping": "zi2"
+        }
+      ]
+    },
+    {
+      "term": "罪證確鑿",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "罪證確鑿",
+      "targets": [
+        {
+          "offset": 2,
+          "char": "確",
+          "jyutping": "kok3"
+        },
+        {
+          "offset": 3,
+          "char": "鑿",
+          "jyutping": "zok6"
+        }
+      ]
+    },
+    {
+      "term": "羨慕",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "羨慕",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "羨",
+          "jyutping": "sin6"
+        }
+      ]
+    },
+    {
+      "term": "老是",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "老是",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "老",
+          "jyutping": "lou5"
+        },
+        {
+          "offset": 1,
+          "char": "是",
+          "jyutping": "si6"
+        }
+      ]
+    },
+    {
+      "term": "耽擱",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "耽擱",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "耽",
+          "jyutping": "daam1"
+        },
+        {
+          "offset": 1,
+          "char": "擱",
+          "jyutping": "gok3"
+        }
+      ]
+    },
+    {
+      "term": "聲音",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "聲音",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "聲",
+          "jyutping": "sing1"
+        }
+      ]
+    },
+    {
+      "term": "聳聳肩",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "聳聳肩",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "聳",
+          "jyutping": "sung2"
+        },
+        {
+          "offset": 1,
+          "char": "聳",
+          "jyutping": "sung2"
+        }
+      ]
+    },
+    {
+      "term": "聽日",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "聽日",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "聽",
+          "jyutping": "ting1"
+        }
+      ]
+    },
+    {
+      "term": "臀部",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "臀部",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "臀",
+          "jyutping": "tyun4"
+        },
+        {
+          "offset": 1,
+          "char": "部",
+          "jyutping": "bou6"
+        }
+      ]
+    },
+    {
+      "term": "舀進",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "舀進",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "舀",
+          "jyutping": "jiu5"
+        }
+      ]
+    },
+    {
+      "term": "與其",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "與其",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "與",
+          "jyutping": "jyu5"
+        },
+        {
+          "offset": 1,
+          "char": "其",
+          "jyutping": "kei4"
+        }
+      ]
+    },
+    {
+      "term": "若干",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "若干",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "干",
+          "jyutping": "gon1"
+        }
+      ]
+    },
+    {
+      "term": "蓋板",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "蓋板",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "蓋",
+          "jyutping": "goi3"
+        }
+      ]
+    },
+    {
+      "term": "蘊含",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "蘊含",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "蘊",
+          "jyutping": "wan5"
+        }
+      ]
+    },
+    {
+      "term": "蛞蝓",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "蛞蝓",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "蛞",
+          "jyutping": "kut3"
+        },
+        {
+          "offset": 1,
+          "char": "蝓",
+          "jyutping": "jyu4"
+        }
+      ]
+    },
+    {
+      "term": "螺栓",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "螺栓",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "栓",
+          "jyutping": "saan1"
+        }
+      ]
+    },
+    {
+      "term": "行兩步",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "行兩步",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "行",
+          "jyutping": "haang4"
+        },
+        {
+          "offset": 1,
+          "char": "兩",
+          "jyutping": "loeng5"
+        },
+        {
+          "offset": 2,
+          "char": "步",
+          "jyutping": "bou6"
+        }
+      ]
+    },
+    {
+      "term": "行山",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "行山",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "行",
+          "jyutping": "haang4"
+        }
+      ]
+    },
+    {
+      "term": "裊裊",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "裊裊",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "裊",
+          "jyutping": "niu5"
+        },
+        {
+          "offset": 1,
+          "char": "裊",
+          "jyutping": "niu5"
+        }
+      ]
+    },
+    {
+      "term": "複誦",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "複誦",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "複",
+          "jyutping": "fuk1"
+        },
+        {
+          "offset": 1,
+          "char": "誦",
+          "jyutping": "zung6"
+        }
+      ]
+    },
+    {
+      "term": "襪子",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "襪子",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "襪",
+          "jyutping": "mat6"
+        },
+        {
+          "offset": 1,
+          "char": "子",
+          "jyutping": "zi2"
+        }
+      ]
+    },
+    {
+      "term": "覆蓋",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "覆蓋",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "蓋",
+          "jyutping": "goi3"
+        }
+      ]
+    },
+    {
+      "term": "訂閱",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "訂閱",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "閱",
+          "jyutping": "jyut6"
+        }
+      ]
+    },
+    {
+      "term": "計畫",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "計畫",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "計",
+          "jyutping": "gai3"
+        },
+        {
+          "offset": 1,
+          "char": "畫",
+          "jyutping": "waak6"
+        }
+      ]
+    },
+    {
+      "term": "討厭鬼",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "討厭鬼",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "討",
+          "jyutping": "tou2"
+        },
+        {
+          "offset": 1,
+          "char": "厭",
+          "jyutping": "jim3"
+        },
+        {
+          "offset": 2,
+          "char": "鬼",
+          "jyutping": "gwai2"
+        }
+      ]
+    },
+    {
+      "term": "訴說住",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "訴說住",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "訴",
+          "jyutping": "sou3"
+        },
+        {
+          "offset": 1,
+          "char": "說",
+          "jyutping": "syut3"
+        },
+        {
+          "offset": 2,
+          "char": "住",
+          "jyutping": "zyu6"
+        }
+      ]
+    },
+    {
+      "term": "詭異",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "詭異",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "詭",
+          "jyutping": "gwai2"
+        }
+      ]
+    },
+    {
+      "term": "詮釋",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "詮釋",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "詮",
+          "jyutping": "cyun4"
+        }
+      ]
+    },
+    {
+      "term": "誘因",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "誘因",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "誘",
+          "jyutping": "jau5"
+        },
+        {
+          "offset": 1,
+          "char": "因",
+          "jyutping": "jan1"
+        }
+      ]
+    },
+    {
+      "term": "誠摯",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "誠摯",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "誠",
+          "jyutping": "sing4"
+        },
+        {
+          "offset": 1,
+          "char": "摯",
+          "jyutping": "zi3"
+        }
+      ]
+    },
+    {
+      "term": "誤解",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "誤解",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "誤",
+          "jyutping": "ng6"
+        },
+        {
+          "offset": 1,
+          "char": "解",
+          "jyutping": "gaai2"
+        }
+      ]
+    },
+    {
+      "term": "調大",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "調大",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "調",
+          "jyutping": "tiu4"
+        },
+        {
+          "offset": 1,
+          "char": "大",
+          "jyutping": "daai6"
+        }
+      ]
+    },
+    {
+      "term": "諮商",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "諮商",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "諮",
+          "jyutping": "zi1"
+        },
+        {
+          "offset": 1,
+          "char": "商",
+          "jyutping": "soeng1"
+        }
+      ]
+    },
+    {
+      "term": "謎團",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "謎團",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "謎",
+          "jyutping": "mai4"
+        }
+      ]
+    },
+    {
+      "term": "警鈴",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "警鈴",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "警",
+          "jyutping": "ging2"
+        },
+        {
+          "offset": 1,
+          "char": "鈴",
+          "jyutping": "ling4"
+        }
+      ]
+    },
+    {
+      "term": "豎髮",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "豎髮",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "豎",
+          "jyutping": "syu6"
+        },
+        {
+          "offset": 1,
+          "char": "髮",
+          "jyutping": "faat3"
+        }
+      ]
+    },
+    {
+      "term": "責罵",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "責罵",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "責",
+          "jyutping": "zaak3"
+        },
+        {
+          "offset": 1,
+          "char": "罵",
+          "jyutping": "maa6"
+        }
+      ]
+    },
+    {
+      "term": "賄賂",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "賄賂",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "賄",
+          "jyutping": "kui2"
+        },
+        {
+          "offset": 1,
+          "char": "賂",
+          "jyutping": "lou6"
+        }
+      ]
+    },
+    {
+      "term": "賬戶",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "賬戶",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "賬",
+          "jyutping": "zoeng3"
+        },
+        {
+          "offset": 1,
+          "char": "戶",
+          "jyutping": "wu6"
+        }
+      ]
+    },
+    {
+      "term": "賭注",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "賭注",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "賭",
+          "jyutping": "dou2"
+        },
+        {
+          "offset": 1,
+          "char": "注",
+          "jyutping": "zyu3"
+        }
+      ]
+    },
+    {
+      "term": "路面",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "路面",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "路",
+          "jyutping": "lou6"
+        },
+        {
+          "offset": 1,
+          "char": "面",
+          "jyutping": "min2"
+        }
+      ]
+    },
+    {
+      "term": "蹊蹺",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "蹊蹺",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "蹊",
+          "jyutping": "kai1"
+        },
+        {
+          "offset": 1,
+          "char": "蹺",
+          "jyutping": "kiu2"
+        }
+      ]
+    },
+    {
+      "term": "蹺蹊",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "蹺蹊",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "蹺",
+          "jyutping": "kiu1"
+        },
+        {
+          "offset": 1,
+          "char": "蹊",
+          "jyutping": "kei1"
+        }
+      ]
+    },
+    {
+      "term": "躡手躡腳",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "躡手躡腳",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "躡",
+          "jyutping": "sip6"
+        },
+        {
+          "offset": 2,
+          "char": "躡",
+          "jyutping": "sip6"
+        }
+      ]
+    },
+    {
+      "term": "身份",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "身份",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "身",
+          "jyutping": "san1"
+        },
+        {
+          "offset": 1,
+          "char": "份",
+          "jyutping": "fan6"
+        }
+      ]
+    },
+    {
+      "term": "身分",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "身分",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "身",
+          "jyutping": "san1"
+        },
+        {
+          "offset": 1,
+          "char": "分",
+          "jyutping": "fan6"
+        }
+      ]
+    },
+    {
+      "term": "軀幹",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "軀幹",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "軀",
+          "jyutping": "keoi1"
+        },
+        {
+          "offset": 1,
+          "char": "幹",
+          "jyutping": "gon3"
+        }
+      ]
+    },
+    {
+      "term": "軚盤",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "軚盤",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "軚",
+          "jyutping": "taai5"
+        },
+        {
+          "offset": 1,
+          "char": "盤",
+          "jyutping": "pun4"
+        }
+      ]
+    },
+    {
+      "term": "較為",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "較為",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "較",
+          "jyutping": "gaau3"
+        },
+        {
+          "offset": 1,
+          "char": "為",
+          "jyutping": "wai4"
+        }
+      ]
+    },
+    {
+      "term": "輕鬆",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "輕鬆",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "輕",
+          "jyutping": "hing1"
+        }
+      ]
+    },
+    {
+      "term": "輸蝕",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "輸蝕",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "蝕",
+          "jyutping": "sit6"
+        }
+      ]
+    },
+    {
+      "term": "轉插",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "轉插",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "轉",
+          "jyutping": "zyun3"
+        },
+        {
+          "offset": 1,
+          "char": "插",
+          "jyutping": "caap3"
+        }
+      ]
+    },
+    {
+      "term": "通緝",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "通緝",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "通",
+          "jyutping": "tung1"
+        },
+        {
+          "offset": 1,
+          "char": "緝",
+          "jyutping": "cap1"
+        }
+      ]
+    },
+    {
+      "term": "逮到",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "逮到",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "逮",
+          "jyutping": "dai6"
+        }
+      ]
+    },
+    {
+      "term": "遲鈍",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "遲鈍",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "遲",
+          "jyutping": "ci4"
+        },
+        {
+          "offset": 1,
+          "char": "鈍",
+          "jyutping": "deon6"
+        }
+      ]
+    },
+    {
+      "term": "避震",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "避震",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "避",
+          "jyutping": "bei6"
+        },
+        {
+          "offset": 1,
+          "char": "震",
+          "jyutping": "zan3"
+        }
+      ]
+    },
+    {
+      "term": "邏輯",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "邏輯",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "邏",
+          "jyutping": "lo4"
+        },
+        {
+          "offset": 1,
+          "char": "輯",
+          "jyutping": "cap1"
+        }
+      ]
+    },
+    {
+      "term": "鄰居",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "鄰居",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "鄰",
+          "jyutping": "leon4"
+        },
+        {
+          "offset": 1,
+          "char": "居",
+          "jyutping": "geoi1"
+        }
+      ]
+    },
+    {
+      "term": "酢漿草",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "酢漿草",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "酢",
+          "jyutping": "cou3"
+        },
+        {
+          "offset": 1,
+          "char": "漿",
+          "jyutping": "zoeng1"
+        },
+        {
+          "offset": 2,
+          "char": "草",
+          "jyutping": "cou2"
+        }
+      ]
+    },
+    {
+      "term": "酸痛",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "酸痛",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "酸",
+          "jyutping": "syun1"
+        },
+        {
+          "offset": 1,
+          "char": "痛",
+          "jyutping": "tung3"
+        }
+      ]
+    },
+    {
+      "term": "醃蛤蟆",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "醃蛤蟆",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "醃",
+          "jyutping": "jip3"
+        },
+        {
+          "offset": 1,
+          "char": "蛤",
+          "jyutping": "haa1"
+        },
+        {
+          "offset": 2,
+          "char": "蟆",
+          "jyutping": "mou1"
+        }
+      ]
+    },
+    {
+      "term": "醜陋",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "醜陋",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "醜",
+          "jyutping": "cau2"
+        },
+        {
+          "offset": 1,
+          "char": "陋",
+          "jyutping": "lau6"
+        }
+      ]
+    },
+    {
+      "term": "量度",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "量度",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "量",
+          "jyutping": "loeng4"
+        },
+        {
+          "offset": 1,
+          "char": "度",
+          "jyutping": "dok6"
+        }
+      ]
+    },
+    {
+      "term": "金額",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "金額",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "額",
+          "jyutping": "ngaak2"
+        }
+      ]
+    },
+    {
+      "term": "鈴聲",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "鈴聲",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "鈴",
+          "jyutping": "ling4"
+        }
+      ]
+    },
+    {
+      "term": "鉸鍊",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "鉸鍊",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "鉸",
+          "jyutping": "gaau3"
+        },
+        {
+          "offset": 1,
+          "char": "鍊",
+          "jyutping": "lin2"
+        }
+      ]
+    },
+    {
+      "term": "銳利",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "銳利",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "銳",
+          "jyutping": "jeoi6"
+        },
+        {
+          "offset": 1,
+          "char": "利",
+          "jyutping": "lei6"
+        }
+      ]
+    },
+    {
+      "term": "鍍著",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "鍍著",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "鍍",
+          "jyutping": "dou6"
+        },
+        {
+          "offset": 1,
+          "char": "著",
+          "jyutping": "zoek6"
+        }
+      ]
+    },
+    {
+      "term": "鍍金",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "鍍金",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "鍍",
+          "jyutping": "dou6"
+        },
+        {
+          "offset": 1,
+          "char": "金",
+          "jyutping": "gam1"
+        }
+      ]
+    },
+    {
+      "term": "鐵鋰",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "鐵鋰",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "鐵",
+          "jyutping": "tit3"
+        },
+        {
+          "offset": 1,
+          "char": "鋰",
+          "jyutping": "lei5"
+        }
+      ]
+    },
+    {
+      "term": "鑑寶",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "鑑寶",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "鑑",
+          "jyutping": "gaam3"
+        },
+        {
+          "offset": 1,
+          "char": "寶",
+          "jyutping": "bou2"
+        }
+      ]
+    },
+    {
+      "term": "鑰匙",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "鑰匙",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "鑰",
+          "jyutping": "joek6"
+        },
+        {
+          "offset": 1,
+          "char": "匙",
+          "jyutping": "si4"
+        }
+      ]
+    },
+    {
+      "term": "長袍",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "長袍",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "袍",
+          "jyutping": "pou4"
+        }
+      ]
+    },
+    {
+      "term": "門檻",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "門檻",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "門",
+          "jyutping": "mun4"
+        },
+        {
+          "offset": 1,
+          "char": "檻",
+          "jyutping": "laam6"
+        }
+      ]
+    },
+    {
+      "term": "門鈴",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "門鈴",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "門",
+          "jyutping": "mun4"
+        },
+        {
+          "offset": 1,
+          "char": "鈴",
+          "jyutping": "ling4"
+        }
+      ]
+    },
+    {
+      "term": "閃爍",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "閃爍",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "爍",
+          "jyutping": "soek3"
+        }
+      ]
+    },
+    {
+      "term": "閹割",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "閹割",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "閹",
+          "jyutping": "jim1"
+        },
+        {
+          "offset": 1,
+          "char": "割",
+          "jyutping": "got3"
+        }
+      ]
+    },
+    {
+      "term": "闔不攏嘴",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "闔不攏嘴",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "闔",
+          "jyutping": "hap6"
+        },
+        {
+          "offset": 2,
+          "char": "攏",
+          "jyutping": "lung5"
+        }
+      ]
+    },
+    {
+      "term": "闔攏",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "闔攏",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "闔",
+          "jyutping": "hap6"
+        },
+        {
+          "offset": 1,
+          "char": "攏",
+          "jyutping": "lung5"
+        }
+      ]
+    },
+    {
+      "term": "闖進",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "闖進",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "闖",
+          "jyutping": "cong2"
+        }
+      ]
+    },
+    {
+      "term": "除垢",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "除垢",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "除",
+          "jyutping": "ceoi4"
+        },
+        {
+          "offset": 1,
+          "char": "垢",
+          "jyutping": "gau3"
+        }
+      ]
+    },
+    {
+      "term": "隨便",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "隨便",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "便",
+          "jyutping": "bin2"
+        }
+      ]
+    },
+    {
+      "term": "隨著",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "隨著",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "隨",
+          "jyutping": "ceoi4"
+        }
+      ]
+    },
+    {
+      "term": "電話",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "電話",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "話",
+          "jyutping": "waa2"
+        }
+      ]
+    },
+    {
+      "term": "震驚",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "震驚",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "震",
+          "jyutping": "zan3"
+        }
+      ]
+    },
+    {
+      "term": "霧氣",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "霧氣",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "霧",
+          "jyutping": "mou6"
+        }
+      ]
+    },
+    {
+      "term": "靜謐",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "靜謐",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "謐",
+          "jyutping": "mat6"
+        }
+      ]
+    },
+    {
+      "term": "靠墊",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "靠墊",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "靠",
+          "jyutping": "kaau3"
+        },
+        {
+          "offset": 1,
+          "char": "墊",
+          "jyutping": "din3"
+        }
+      ]
+    },
+    {
+      "term": "頁面",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "頁面",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "頁",
+          "jyutping": "jip6"
+        },
+        {
+          "offset": 1,
+          "char": "面",
+          "jyutping": "min2"
+        }
+      ]
+    },
+    {
+      "term": "順便",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "順便",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "便",
+          "jyutping": "bin2"
+        }
+      ]
+    },
+    {
+      "term": "頹然",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "頹然",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "頹",
+          "jyutping": "teoi4"
+        },
+        {
+          "offset": 1,
+          "char": "然",
+          "jyutping": "jin4"
+        }
+      ]
+    },
+    {
+      "term": "額外",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "額外",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "額",
+          "jyutping": "ngaak6"
+        },
+        {
+          "offset": 1,
+          "char": "外",
+          "jyutping": "ngoi6"
+        }
+      ]
+    },
+    {
+      "term": "顫巍巍",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "顫巍巍",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "顫",
+          "jyutping": "zin3"
+        },
+        {
+          "offset": 1,
+          "char": "巍",
+          "jyutping": "ngai4"
+        },
+        {
+          "offset": 2,
+          "char": "巍",
+          "jyutping": "ngai4"
+        }
+      ]
+    },
+    {
+      "term": "顫抖",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "顫抖",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "顫",
+          "jyutping": "zin3"
+        }
+      ]
+    },
+    {
+      "term": "颳起",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "颳起",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "颳",
+          "jyutping": "gwaat3"
+        }
+      ]
+    },
+    {
+      "term": "飯店",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "飯店",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "飯",
+          "jyutping": "faan6"
+        },
+        {
+          "offset": 1,
+          "char": "店",
+          "jyutping": "dim3"
+        }
+      ]
+    },
+    {
+      "term": "飯枱",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "飯枱",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "枱",
+          "jyutping": "toi2"
+        }
+      ]
+    },
+    {
+      "term": "飼育",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "飼育",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "飼",
+          "jyutping": "zi6"
+        }
+      ]
+    },
+    {
+      "term": "餐桌",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "餐桌",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "餐",
+          "jyutping": "caan1"
+        },
+        {
+          "offset": 1,
+          "char": "桌",
+          "jyutping": "coek3"
+        }
+      ]
+    },
+    {
+      "term": "餘光",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "餘光",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "餘",
+          "jyutping": "jyu4"
+        },
+        {
+          "offset": 1,
+          "char": "光",
+          "jyutping": "gwong1"
+        }
+      ]
+    },
+    {
+      "term": "駑鈍",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "駑鈍",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "駑",
+          "jyutping": "nou4"
+        },
+        {
+          "offset": 1,
+          "char": "鈍",
+          "jyutping": "deon6"
+        }
+      ]
+    },
+    {
+      "term": "驚駭",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "驚駭",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "駭",
+          "jyutping": "haai5"
+        }
+      ]
+    },
+    {
+      "term": "骯髒",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "骯髒",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "骯",
+          "jyutping": "ong1"
+        },
+        {
+          "offset": 1,
+          "char": "髒",
+          "jyutping": "zong1"
+        }
+      ]
+    },
+    {
+      "term": "髒兮兮",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "髒兮兮",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "髒",
+          "jyutping": "zong1"
+        },
+        {
+          "offset": 1,
+          "char": "兮",
+          "jyutping": "hai4"
+        },
+        {
+          "offset": 2,
+          "char": "兮",
+          "jyutping": "hai4"
+        }
+      ]
+    },
+    {
+      "term": "鬍鬚",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "鬍鬚",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "鬍",
+          "jyutping": "wu4"
+        },
+        {
+          "offset": 1,
+          "char": "鬚",
+          "jyutping": "sou1"
+        }
+      ]
+    },
+    {
+      "term": "魚鰭",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "魚鰭",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "魚",
+          "jyutping": "jyu4"
+        },
+        {
+          "offset": 1,
+          "char": "鰭",
+          "jyutping": "kei4"
+        }
+      ]
+    },
+    {
+      "term": "鯊魚",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "鯊魚",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "鯊",
+          "jyutping": "saa1"
+        },
+        {
+          "offset": 1,
+          "char": "魚",
+          "jyutping": "jyu2"
+        }
+      ]
+    },
+    {
+      "term": "鳥喙",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "鳥喙",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "鳥",
+          "jyutping": "niu5"
+        },
+        {
+          "offset": 1,
+          "char": "喙",
+          "jyutping": "fui3"
+        }
+      ]
+    },
+    {
+      "term": "鳥瞰",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "鳥瞰",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "鳥",
+          "jyutping": "niu5"
+        },
+        {
+          "offset": 1,
+          "char": "瞰",
+          "jyutping": "ham3"
+        }
+      ]
+    },
+    {
+      "term": "鳴謝",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "鳴謝",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "鳴",
+          "jyutping": "mang4"
+        },
+        {
+          "offset": 1,
+          "char": "謝",
+          "jyutping": "ze6"
+        }
+      ]
+    },
+    {
+      "term": "鳴響",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "鳴響",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "鳴",
+          "jyutping": "ming4"
+        },
+        {
+          "offset": 1,
+          "char": "響",
+          "jyutping": "hoeng2"
+        }
+      ]
+    },
+    {
+      "term": "鴉雀無聲",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "鴉雀無聲",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "鴉",
+          "jyutping": "aa1"
+        },
+        {
+          "offset": 1,
+          "char": "雀",
+          "jyutping": "zoek3"
+        }
+      ]
+    },
+    {
+      "term": "鷹架",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "鷹架",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "鷹",
+          "jyutping": "jing1"
+        },
+        {
+          "offset": 1,
+          "char": "架",
+          "jyutping": "gaa2"
+        }
+      ]
+    },
+    {
+      "term": "鼓噪",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "鼓噪",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "噪",
+          "jyutping": "cou3"
+        }
+      ]
+    },
+    {
+      "term": "齷齪",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "齷齪",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "齷",
+          "jyutping": "ak1"
+        },
+        {
+          "offset": 1,
+          "char": "齪",
+          "jyutping": "cuk1"
+        }
+      ]
+    },
+    {
+      "term": "龐大",
+      "category": "hk_word",
+      "match_type": "literal",
+      "pattern": "龐大",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "龐",
+          "jyutping": "pong4"
+        },
+        {
+          "offset": 1,
+          "char": "大",
+          "jyutping": "daai6"
+        }
+      ]
+    },
+    {
+      "term": "一味",
+      "category": "hk_word",
+      "match_type": "regex",
+      "pattern": "(?P<core>一味)(?!餸|菜|藥|茶|湯|料|道)",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "一",
+          "jyutping": "jat1"
+        },
+        {
+          "offset": 1,
+          "char": "味",
+          "jyutping": "mei2"
+        }
+      ]
+    },
+    {
+      "term": "上會",
+      "category": "hk_word",
+      "match_type": "regex",
+      "pattern": "(?<![早晚今明昨朝午夜加馬網車身手頭地檯水面頁板途路級層樓台實原基論事間則計錢感觀覺球本會課堂班山海天心口臉表形內空政經法體社世市])(?P<core>上會)(?!議|員|場|所|社|堂|館|計|診|談|晤|面|見|合|師|考|長|籍|費|客|唔|好|低|貴|極|將|完|有|整|響|落|去|嚟|返|出|入|係|喺|做|講|食|比|更|越|再|就|先|都|仲|令|使|變|多|少|大|細|高|快|慢|難|易|被|受|加|減|改|成|諗|想|幫|睇|聽|說|話|問|寫|讀|學|行|走|跑|飛|到|攞|拎|放|收|發|起|停|死|痛|怕|驚|笑|喊|醒|瞓)",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "上",
+          "jyutping": "soeng5"
+        },
+        {
+          "offset": 1,
+          "char": "會",
+          "jyutping": "wui2"
+        }
+      ]
+    },
+    {
+      "term": "以為",
+      "category": "hk_word",
+      "match_type": "regex",
+      "pattern": "(?<![可所藉難足無何])(?P<core>以為)(?!咗|了|之|報|生|計|家|繼|榮|恥|重|主|先|貴|本|限|準|據|憑)",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "以",
+          "jyutping": "ji5"
+        },
+        {
+          "offset": 1,
+          "char": "為",
+          "jyutping": "wai4"
+        }
+      ]
+    },
+    {
+      "term": "冇聲",
+      "category": "hk_word",
+      "match_type": "regex",
+      "pattern": "(?P<core>冇聲)(?!音|氣|望|譽)",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "聲",
+          "jyutping": "seng1"
+        }
+      ]
+    },
+    {
+      "term": "出聲",
+      "category": "hk_word",
+      "match_type": "regex",
+      "pattern": "(?<!發)(?P<core>出聲)(?!音|明|譽|望|勢)",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "聲",
+          "jyutping": "seng1"
+        }
+      ]
+    },
+    {
+      "term": "唔使驚",
+      "category": "hk_word",
+      "match_type": "regex",
+      "pattern": "(?:唔使|好|唔)(?P<core>驚)(?![訝詫奇嘆喜動險恐])",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "驚",
+          "jyutping": "geng1"
+        }
+      ]
+    },
+    {
+      "term": "大聲",
+      "category": "hk_word",
+      "match_type": "regex",
+      "pattern": "(?P<core>大聲)(?!公|疾|音|望|譽|勢|明)",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "聲",
+          "jyutping": "seng1"
+        }
+      ]
+    },
+    {
+      "term": "大行",
+      "category": "hk_word",
+      "match_type": "regex",
+      "pattern": "(?<![高龐巨寬強廣偉盛壯長肥九])(?P<core>大行)(?!動|其道|人|車|業|政|星|家|程|徑|軍|禮|事|走|去|嚟|開|過|返|入|出|上|落)",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "大",
+          "jyutping": "daai6"
+        },
+        {
+          "offset": 1,
+          "char": "行",
+          "jyutping": "hong2"
+        }
+      ]
+    },
+    {
+      "term": "好平",
+      "category": "hk_word",
+      "match_type": "regex",
+      "pattern": "[好唔幾最超勁咁](?P<core>平)(?=$|[，。！？、,.!?；;嘅呀啦喇囉喎㗎啫嘛」』）”])",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "平",
+          "jyutping": "peng4"
+        }
+      ]
+    },
+    {
+      "term": "好正",
+      "category": "hk_word",
+      "match_type": "regex",
+      "pattern": "[好幾超勁](?P<core>正)(?=$|[，。！？、,.!?；;嘅呀啦喇囉喎㗎啫嘛」』）”])",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "正",
+          "jyutping": "zeng3"
+        }
+      ]
+    },
+    {
+      "term": "好聽",
+      "category": "hk_word",
+      "match_type": "regex",
+      "pattern": "[好難](?P<core>聽)(?=$|[，。！？、,.!?；;嘅呀啦喇囉喎㗎啫嘛」』）”])",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "聽",
+          "jyutping": "teng1"
+        }
+      ]
+    },
+    {
+      "term": "平啲",
+      "category": "hk_word",
+      "match_type": "regex",
+      "pattern": "(?<![水公天太和扁持保均])(?P<core>平)(?:啲|過(?!高|低|份|度|頭)|好多|一大截)",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "平",
+          "jyutping": "peng4"
+        }
+      ]
+    },
+    {
+      "term": "慢慢",
+      "category": "hk_word",
+      "match_type": "regex",
+      "pattern": "(?P<core>慢慢)(?!行)",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "慢",
+          "jyutping": "maan2"
+        }
+      ]
+    },
+    {
+      "term": "把聲",
+      "category": "hk_word",
+      "match_type": "regex",
+      "pattern": "(?P<core>把聲)(?!音)",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "聲",
+          "jyutping": "seng1"
+        }
+      ]
+    },
+    {
+      "term": "改名",
+      "category": "hk_word",
+      "match_type": "regex",
+      "pattern": "[改人個真花](?P<core>名)(?![聲譽單字義牌稱號為人流錄詞額換實利門冊表目勝貴副列揚])",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "名",
+          "jyutping": "meng2"
+        }
+      ]
+    },
+    {
+      "term": "會長",
+      "category": "hk_word",
+      "match_type": "regex",
+      "pattern": "(?P<core>會長)(?!大|過|啲|遠|久|期|時|壽|存|駐|出|得|成|滿)",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "長",
+          "jyutping": "zoeng2"
+        }
+      ]
+    },
+    {
+      "term": "有聲",
+      "category": "hk_word",
+      "match_type": "regex",
+      "pattern": "(?P<core>有聲)(?!音|書|有色|電影|讀物|小說|版|無氣|譽|明|望|勢|波|浪|帶|道|畫|片|劇|節目|廣播)",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "聲",
+          "jyutping": "seng1"
+        }
+      ]
+    },
+    {
+      "term": "燈位",
+      "category": "hk_word",
+      "match_type": "regex",
+      "pattern": "(?P<core>燈位)(?!置)",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "燈",
+          "jyutping": "dang1"
+        },
+        {
+          "offset": 1,
+          "char": "位",
+          "jyutping": "wai2"
+        }
+      ]
+    },
+    {
+      "term": "相機",
+      "category": "hk_word",
+      "match_type": "regex",
+      "pattern": "(?P<core>相機)(?!行事|而)",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "相",
+          "jyutping": "soeng2"
+        },
+        {
+          "offset": 1,
+          "char": "機",
+          "jyutping": "gei1"
+        }
+      ]
+    },
+    {
+      "term": "聽講",
+      "category": "hk_word",
+      "match_type": "regex",
+      "pattern": "(?P<core>聽)(?:講|落|唔到|得到|得出|唔出)",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "聽",
+          "jyutping": "teng1"
+        }
+      ]
+    },
+    {
+      "term": "行街",
+      "category": "hk_word",
+      "match_type": "regex",
+      "pattern": "(?<!銀)(?P<core>行街)",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "行",
+          "jyutping": "haang4"
+        },
+        {
+          "offset": 1,
+          "char": "街",
+          "jyutping": "gaai1"
+        }
+      ]
+    },
+    {
+      "term": "行路",
+      "category": "hk_word",
+      "match_type": "regex",
+      "pattern": "(?<![步單雙平飛運執航出進推通銀])(?P<core>行路)(?!線|徑|程|權|標)",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "行",
+          "jyutping": "haang4"
+        }
+      ]
+    },
+    {
+      "term": "行返屋企",
+      "category": "hk_word",
+      "match_type": "regex",
+      "pattern": "(?<!銀)(?P<core>行返)(?:屋企|去|嚟|轉頭)",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "行",
+          "jyutping": "haang4"
+        }
+      ]
+    },
+    {
+      "term": "行過去",
+      "category": "hk_word",
+      "match_type": "regex",
+      "pattern": "(?<![銀進執運發舉推實])(?P<core>行過)[去嚟]",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "行",
+          "jyutping": "haang4"
+        }
+      ]
+    },
+    {
+      "term": "行開",
+      "category": "hk_word",
+      "match_type": "regex",
+      "pattern": "(?<![銀進執運發舉推實])(?P<core>行開)(?!門|戶|張|業|放|始)",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "行",
+          "jyutping": "haang4"
+        }
+      ]
+    },
+    {
+      "term": "講一聲",
+      "category": "hk_word",
+      "match_type": "regex",
+      "pattern": "[講叫響問聽應嘩唉拍咳嘆讚](?P<core>一聲)(?!音|譽|明|望)",
+      "targets": [
+        {
+          "offset": 1,
+          "char": "聲",
+          "jyutping": "seng1"
+        }
+      ]
+    },
+    {
+      "term": "車位",
+      "category": "hk_word",
+      "match_type": "regex",
+      "pattern": "(?P<core>車位)(?!置)",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "車",
+          "jyutping": "ce1"
+        },
+        {
+          "offset": 1,
+          "char": "位",
+          "jyutping": "wai2"
+        }
+      ]
+    },
+    {
+      "term": "叔叔",
+      "category": "kin_reduplication",
+      "match_type": "literal",
+      "pattern": "叔叔",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "叔",
+          "jyutping": "suk4"
+        },
+        {
+          "offset": 1,
+          "char": "叔",
+          "jyutping": "suk1"
+        }
+      ]
+    },
+    {
+      "term": "哥哥",
+      "category": "kin_reduplication",
+      "match_type": "literal",
+      "pattern": "哥哥",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "哥",
+          "jyutping": "go4"
+        },
+        {
+          "offset": 1,
+          "char": "哥",
+          "jyutping": "go1"
+        }
+      ]
+    },
+    {
+      "term": "妹妹",
+      "category": "kin_reduplication",
+      "match_type": "literal",
+      "pattern": "妹妹",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "妹",
+          "jyutping": "mui4"
+        },
+        {
+          "offset": 1,
+          "char": "妹",
+          "jyutping": "mui2"
+        }
+      ]
+    },
+    {
+      "term": "姊姊",
+      "category": "kin_reduplication",
+      "match_type": "literal",
+      "pattern": "姊姊",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "姊",
+          "jyutping": "ze4"
+        },
+        {
+          "offset": 1,
+          "char": "姊",
+          "jyutping": "ze1"
+        }
+      ]
+    },
+    {
+      "term": "姐姐",
+      "category": "kin_reduplication",
+      "match_type": "literal",
+      "pattern": "姐姐",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "姐",
+          "jyutping": "ze4"
+        },
+        {
+          "offset": 1,
+          "char": "姐",
+          "jyutping": "ze1"
+        }
+      ]
+    },
+    {
+      "term": "姑姑",
+      "category": "kin_reduplication",
+      "match_type": "literal",
+      "pattern": "姑姑",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "姑",
+          "jyutping": "gu4"
+        },
+        {
+          "offset": 1,
+          "char": "姑",
+          "jyutping": "gu1"
+        }
+      ]
+    },
+    {
+      "term": "姨姨",
+      "category": "kin_reduplication",
+      "match_type": "literal",
+      "pattern": "姨姨",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "姨",
+          "jyutping": "ji4"
+        },
+        {
+          "offset": 1,
+          "char": "姨",
+          "jyutping": "ji1"
+        }
+      ]
+    },
+    {
+      "term": "嫲嫲",
+      "category": "kin_reduplication",
+      "match_type": "literal",
+      "pattern": "嫲嫲",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "嫲",
+          "jyutping": "maa4"
+        },
+        {
+          "offset": 1,
+          "char": "嫲",
+          "jyutping": "maa2"
+        }
+      ]
+    },
+    {
+      "term": "弟弟",
+      "category": "kin_reduplication",
+      "match_type": "literal",
+      "pattern": "弟弟",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "弟",
+          "jyutping": "dai4"
+        },
+        {
+          "offset": 1,
+          "char": "弟",
+          "jyutping": "dai2"
+        }
+      ]
+    },
+    {
+      "term": "舅舅",
+      "category": "kin_reduplication",
+      "match_type": "literal",
+      "pattern": "舅舅",
+      "targets": [
+        {
+          "offset": 0,
+          "char": "舅",
+          "jyutping": "kau5"
+        },
+        {
+          "offset": 1,
+          "char": "舅",
+          "jyutping": "kau2"
+        }
+      ]
+    }
+  ]
+}

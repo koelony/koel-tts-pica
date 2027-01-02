@@ -170,6 +170,69 @@ def estimate_max_new_tokens(text: str) -> int:
     return max(128, min(2048, int(est_sec * 12.5 * 2.0) + 16))
 
 
+def _import_hk_preprocess():
+    """Import hk_preprocess whether executed as a module or as `python examples/synthesize.py`."""
+    try:
+        from examples import hk_preprocess
+    except ImportError:
+        import hk_preprocess  # type: ignore[no-redef]
+    return hk_preprocess
+
+
+def prepare_input_text(
+    raw_text: str,
+    *,
+    preprocess: bool = False,
+    hk_lexicon: bool = False,
+    lexicon_path: str | Path | None = None,
+) -> str:
+    """Apply optional Stage 1+2 HK text preprocessing and Stage 3 pronunciation lexicon tagging.
+
+    When all opt-in flags are disabled (the default), returns `raw_text` unchanged.
+    """
+    use_lexicon = bool(hk_lexicon or lexicon_path is not None)
+    if not preprocess and not use_lexicon:
+        return raw_text
+    hk_prep = _import_hk_preprocess()
+    return hk_prep.preprocess_hk_text(
+        raw_text,
+        normalize_numbers=bool(preprocess),
+        normalize_punctuation=bool(preprocess),
+        ensure_terminal_punct=bool(preprocess),
+        apply_lexicon=use_lexicon,
+        lexicon_path=lexicon_path,
+    )
+
+
+def prepare_chunks(
+    raw_text: str,
+    *,
+    max_chars: int = 55,
+    preprocess: bool = False,
+    hk_lexicon: bool = False,
+    lexicon_path: str | Path | None = None,
+) -> list[tuple[str, str]]:
+    """Prepare and chunk text for synthesis, preserving exact default behavior when opt-in flags are off."""
+    prepared = prepare_input_text(
+        raw_text,
+        preprocess=preprocess,
+        hk_lexicon=hk_lexicon,
+        lexicon_path=lexicon_path,
+    )
+    if max_chars <= 0:
+        return [(prepared.strip(), "")] if prepared.strip() else []
+    if preprocess:
+        hk_prep = _import_hk_preprocess()
+        segments = hk_prep.split_long_or_multi_sentence(prepared, max_chars=max_chars, split_multi_sentence=True)
+        out: list[tuple[str, str]] = []
+        for seg in segments:
+            tail = seg.rstrip("」』”’）)】》")[-1:]
+            punct = tail if tail in "。！？!?；;，、,." else ""
+            out.append((seg, punct))
+        return out
+    return split_text_chunks(prepared, max_chars=max_chars)
+
+
 def build_arg_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument(
@@ -192,6 +255,22 @@ def build_arg_parser() -> argparse.ArgumentParser:
         default=55,
         help="Max visible characters per chunk (0 disables splitting, and audio then stops at about 160 seconds)",
     )
+    ap.add_argument(
+        "--preprocess",
+        action="store_true",
+        help="Apply Stage 1+2 HK Cantonese text normalization and punctuation hygiene before chunking",
+    )
+    ap.add_argument(
+        "--hk-lexicon",
+        action="store_true",
+        help="Apply Stage 3 optional HK Cantonese pronunciation and kin-reduplication lexicon tags",
+    )
+    ap.add_argument(
+        "--lexicon-path",
+        type=Path,
+        default=None,
+        help="Optional custom JSON lexicon path (enables Stage 3 pronunciation tagging when set)",
+    )
     ap.add_argument("--seed", type=int, default=None, help="Optional RNG seed for reproducible sampling")
     ap.add_argument("--temperature", type=float, default=0.9, help="Talker sampling temperature")
     ap.add_argument("--top-k", type=int, default=50, help="Talker top-k")
@@ -212,20 +291,28 @@ def main(argv: list[str] | None = None) -> int:
         ap.error(f"--ref-audio file not found: {args.ref_audio}")
     if args.text_file is not None and not args.text_file.is_file():
         ap.error(f"--text-file file not found: {args.text_file}")
+    if args.lexicon_path is not None and not args.lexicon_path.is_file():
+        ap.error(f"--lexicon-path file not found: {args.lexicon_path}")
 
     if args.max_chars < 0:
         ap.error("--max-chars must be zero or positive")
-    for source in (Path(args.ref_audio), args.text_file):
+    for source in (Path(args.ref_audio), args.text_file, args.lexicon_path):
         if source is not None and args.out.exists() and args.out.samefile(source):
             ap.error("--out must be different from input files")
     try:
         raw_text = args.text if args.text is not None else args.text_file.read_text(encoding="utf-8-sig")
     except (OSError, UnicodeError) as error:
         ap.error(f"Cannot read --text-file as UTF-8: {error}")
-    if args.max_chars > 0:
-        chunks = split_text_chunks(raw_text, max_chars=args.max_chars)
-    else:
-        chunks = [(raw_text.strip(), "")] if raw_text.strip() else []
+    try:
+        chunks = prepare_chunks(
+            raw_text,
+            max_chars=args.max_chars,
+            preprocess=bool(args.preprocess),
+            hk_lexicon=bool(args.hk_lexicon),
+            lexicon_path=args.lexicon_path,
+        )
+    except (OSError, ValueError) as error:
+        ap.error(f"Cannot prepare input text or lexicon: {error}")
     if not chunks:
         ap.error("Input text is empty")
 
