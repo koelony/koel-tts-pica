@@ -187,6 +187,33 @@ python examples/synthesize.py \
   --out out_xvec.wav
 ```
 
+### Optional HK text preprocessing & pronunciation lexicon
+
+`examples/synthesize.py` also provides zero-dependency opt-in flags backed by
+[`examples/hk_preprocess.py`](examples/hk_preprocess.py) and
+[`assets/hk_pronunciation_lexicon.json`](assets/hk_pronunciation_lexicon.json). Default behavior without these flags is
+unchanged.
+
+- `--preprocess`: normalizes Hong Kong spoken numbers, HKD currency (`368蚊`, `$368`), clock times (`10點15分`), and
+  percentages while preserving decimals (`3.14`) and hyphenated Latin terms (`Wi-Fi`, `USB-C`); cleans prose double
+  dashes, foreign-name middle dots, ellipses, compound `？！`/`！？`, CJK-Latin spacing, short punctuationless titles,
+  and multi-sentence boundaries.
+- `--hk-lexicon`: applies optional Hong Kong Cantonese pronunciation overrides and kin-reduplication sandhi tags
+  (with negative-control boundary guards) using native `<|phon_start|>...<|phon_end|>` spans without altering existing
+  inline tags.
+- `--lexicon-path <custom.json>`: loads a custom JSON lexicon file (enables Stage 3 tagging automatically).
+
+```sh
+python examples/synthesize.py \
+  --model ./models/Pica-Qwen3-TTS-1.7B-Cantonese-HK-Preview \
+  --ref-audio ref.wav \
+  --ref-text "今日天氣咁好，不如我哋陣間出去飲杯咖啡。" \
+  --preprocess \
+  --hk-lexicon \
+  --text "哥哥10點15分喺BBC睇到件衫賣368蚊，仲討論邏輯同3.14。" \
+  --out out_preprocessed.wav
+```
+
 ## Versions
 
 | Version | Date | Hugging Face repo | Format | Notes |
